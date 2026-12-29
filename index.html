@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ortak Görevler" />
   <title>Ortak Görevler</title>
+  <link id="dynamicManifest" rel="manifest" />
+  <link id="appleIconLink" rel="apple-touch-icon" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -24,31 +27,37 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen pb-24">
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-28">
 
   <header class="bg-indigo-600 text-white sticky top-0 z-20 shadow-md">
-    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-      <div>
-        <h1 class="text-lg font-bold tracking-tight flex items-center gap-2">
-          <span>🏠</span> Ortak Görevler
-        </h1>
-        <p id="statusText" class="text-xs text-indigo-100 opacity-90">Bağlanıyor...</p>
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="headerBadgeImg" alt="Ortak Görevler" class="w-9 h-9 rounded-full shrink-0 shadow-sm bg-white" />
+        <div class="min-w-0">
+          <h1 class="text-base font-bold tracking-tight truncate">Ortak Görevler</h1>
+          <p id="statusText" class="text-[11px] text-indigo-100 opacity-95 truncate">Bağlanıyor...</p>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="roomBadge" class="bg-indigo-500/70 px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer" onclick="openRoomModal()">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          id="roomBadge"
+          onclick="openRoomModal()"
+          class="bg-indigo-500/80 hover:bg-indigo-500 px-2.5 py-1 rounded-full text-xs font-medium transition"
+        >
           Oda: -
-        </span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-3.5">
     <div id="demoBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-xs rounded-xl p-3">
       <strong>Test Modu:</strong> Firebase ayarları henüz girilmedi.
     </div>
 
-    <div class="bg-white rounded-2xl shadow-sm p-4 border border-slate-200/70">
-      <div class="flex gap-2 mb-3">
+    <!-- Görev Ekleme Kartı -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 border border-slate-200/70 space-y-3">
+      <div class="flex gap-2">
         <input
           id="taskInput"
           type="text"
@@ -63,37 +72,52 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">
-        <select id="categorySelect" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-2 text-xs text-slate-700 focus:outline-none">
+      <div class="grid grid-cols-2 gap-2">
+        <select id="categorySelect" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-xs text-slate-700 focus:outline-none">
           <option value="Ev İşleri">🧹 Ev İşleri</option>
           <option value="Mutfak">🍳 Mutfak</option>
           <option value="Market">🛒 Market</option>
+          <option value="Fatura">🧾 Fatura</option>
           <option value="Diğer">📌 Diğer</option>
         </select>
 
-        <select id="prioritySelect" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-2 text-xs text-slate-700 focus:outline-none">
+        <select id="prioritySelect" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-xs text-slate-700 focus:outline-none">
           <option value="Normal">⚪ Normal</option>
           <option value="Acil">🔴 Acil</option>
         </select>
+      </div>
 
+      <!-- Hızlı Kişi Seçimi (Chips) -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-medium text-slate-500">Kime atanacak?</span>
+          <span id="activeUserLabel" class="text-[11px] text-indigo-600 font-medium"></span>
+        </div>
+        <div id="assigneeChips" class="flex flex-wrap gap-1.5"></div>
         <input
           id="assigneeInput"
           type="text"
-          placeholder="Kim yapacak?"
-          class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-2 text-xs text-slate-700 focus:outline-none"
+          placeholder="Veya özel isim yaz..."
+          class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500"
         />
       </div>
     </div>
 
-    <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1">
-      <div class="flex gap-1.5" id="filterTabs">
-        <button onclick="setFilter('aktif')" data-filter="aktif" class="filter-btn bg-indigo-600 text-white text-xs font-medium px-3 py-1.5 rounded-full transition">Yapılacaklar</button>
-        <button onclick="setFilter('tamamlandi')" data-filter="tamamlandi" class="filter-btn bg-white text-slate-600 border border-slate-200 text-xs font-medium px-3 py-1.5 rounded-full transition">Bitenler</button>
-        <button onclick="setFilter('tumu')" data-filter="tumu" class="filter-btn bg-white text-slate-600 border border-slate-200 text-xs font-medium px-3 py-1.5 rounded-full transition">Tümü</button>
+    <!-- Durum & Kişi Filtreleri -->
+    <div class="space-y-2">
+      <div class="flex items-center justify-between gap-2 overflow-x-auto pb-0.5">
+        <div class="flex gap-1.5" id="filterTabs">
+          <button onclick="setFilter('aktif')" data-filter="aktif" class="filter-btn bg-indigo-600 text-white text-xs font-medium px-3 py-1.5 rounded-full transition">Yapılacaklar</button>
+          <button onclick="setFilter('tamamlandi')" data-filter="tamamlandi" class="filter-btn bg-white text-slate-600 border border-slate-200 text-xs font-medium px-3 py-1.5 rounded-full transition">Bitenler</button>
+          <button onclick="setFilter('tumu')" data-filter="tumu" class="filter-btn bg-white text-slate-600 border border-slate-200 text-xs font-medium px-3 py-1.5 rounded-full transition">Tümü</button>
+        </div>
+        <span id="taskCount" class="text-xs text-slate-500 font-medium whitespace-nowrap">0 yapılacak</span>
       </div>
-      <span id="taskCount" class="text-xs text-slate-500 font-medium whitespace-nowrap">0 görev</span>
+
+      <div id="personFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
     </div>
 
+    <!-- Görev Listesi -->
     <div id="taskList" class="space-y-2.5"></div>
 
     <div id="emptyState" class="hidden text-center py-12">
@@ -109,25 +133,38 @@
     </div>
   </main>
 
-  <div id="roomModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+  <!-- Geri Al (Undo) Bandı -->
+  <div id="undoToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md bg-slate-900 text-white rounded-2xl px-4 py-3 shadow-xl flex items-center justify-between gap-3">
+    <span id="undoText" class="text-xs font-medium truncate">Görev silindi.</span>
+    <button onclick="undoDelete()" class="text-xs font-bold text-indigo-300 hover:text-indigo-200 shrink-0 px-2 py-1 rounded-lg bg-white/10">
+      Geri Al
+    </button>
+  </div>
+
+  <!-- Oda & Kişi Ayarı Modalı -->
+  <div id="roomModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
       <h2 class="text-base font-bold text-slate-800">Oda ve Kullanıcı Ayarı</h2>
       <p class="text-xs text-slate-500">
-        Aynı <strong>Oda Kodu</strong>nu giren kişiler birbirinin görevlerini canlı olarak görür.
+        Aynı <strong>Oda Kodu</strong>nu giren kişiler görevleri canlı görür. Hızlı seçim listesine evdeki isimleri ekleyebilirsin.
       </p>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Oda Kodu (Örn: ev123)</label>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Oda Kodu</label>
           <input id="modalRoomInput" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Senin Adın</label>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Senin Adın (Ekleyen / Tamamlayan kaydı)</label>
           <input id="modalNameInput" type="text" placeholder="Örn: Furkan" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Hızlı Kişiler (Virgülle ayır)</label>
+          <input id="modalMembersInput" type="text" placeholder="Ortak, Furkan, Eş" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeRoomModal()" class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 rounded-xl">Vazgeç</button>
-        <button onclick="saveRoomSettings()" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-xl">Kaydet ve Bağlan</button>
+        <button onclick="saveRoomSettings()" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-xl">Kaydet</button>
       </div>
     </div>
   </div>
@@ -148,27 +185,67 @@
     let unsubscribe = null;
     let tasks = [];
     let currentFilter = 'aktif';
+    let personFilter = 'ALL';
     let roomCode = localStorage.getItem('ortak_gorev_oda') || 'ev123';
     let userName = localStorage.getItem('ortak_gorev_isim') || '';
+    let members = JSON.parse(localStorage.getItem('ortak_gorev_kisiler') || '["Ortak"]');
+    let selectedAssignee = '';
+
+    // Geri al (Undo) durumu
+    let undoPayload = null;
+    let undoTimer = null;
 
     const categoryIcons = {
       'Ev İşleri': '🧹',
       'Mutfak': '🍳',
       'Market': '🛒',
+      'Fatura': '🧾',
       'Diğer': '📌'
     };
 
+    // Tek dosyada PWA ikonu ve manifest oluşturma
+    function setupPwaAssets() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+          <circle cx="128" cy="128" r="120" fill="#4f46e5"/>
+          <circle cx="128" cy="128" r="96" fill="none" stroke="#c7d2fe" stroke-width="6" opacity="0.5"/>
+          <path d="M76 132l34 34 70-74" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `.trim();
+      const iconUrl = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}`;
+      document.getElementById('headerBadgeImg').src = iconUrl;
+      document.getElementById('appleIconLink').href = iconUrl;
+
+      const manifest = {
+        name: 'Ortak Görevler',
+        short_name: 'Görevler',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#f1f5f9',
+        theme_color: '#4f46e5',
+        icons: [{ src: iconUrl, sizes: '256x256', type: 'image/svg+xml', purpose: 'any maskable' }]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      document.getElementById('dynamicManifest').href = URL.createObjectURL(manifestBlob);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('roomBadge').textContent = `Oda: ${roomCode}`;
+      setupPwaAssets();
+      updateHeaderMeta();
+      renderChips();
+
       document.getElementById('taskInput').addEventListener('keypress', (e) => {
         if (e.key === 'Enter') addTask();
+      });
+      document.getElementById('assigneeInput').addEventListener('input', (e) => {
+        selectedAssignee = e.target.value.trim();
+        renderAssigneeChipsOnly();
       });
 
       if (isFirebaseConfigured) {
         try {
           firebase.initializeApp(firebaseConfig);
           db = firebase.firestore();
-          document.getElementById('statusText').textContent = 'Canlı senkronizasyon aktif';
           subscribeToRoom();
         } catch (err) {
           console.error(err);
@@ -179,10 +256,88 @@
       }
     });
 
+    function updateHeaderMeta() {
+      document.getElementById('roomBadge').textContent = `Oda: ${roomCode}`;
+      document.getElementById('activeUserLabel').textContent = userName ? `Sen: ${userName}` : 'Adını ayarla';
+    }
+
+    function renderChips() {
+      renderAssigneeChipsOnly();
+      renderPersonFilterBar();
+    }
+
+    function renderAssigneeChipsOnly() {
+      const container = document.getElementById('assigneeChips');
+      container.innerHTML = members.map(person => {
+        const active = selectedAssignee.toLowerCase() === person.toLowerCase();
+        return `
+          <button
+            type="button"
+            onclick="selectAssignee('${escapeJs(person)}')"
+            class="text-[11px] px-2.5 py-1 rounded-full border transition ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 font-medium'
+                : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-indigo-300'
+            }"
+          >
+            ${escapeHtml(person)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPersonFilterBar() {
+      const bar = document.getElementById('personFilterBar');
+      const dynamicPeople = [...new Set([
+        ...members,
+        ...tasks.map(t => t.assignee).filter(Boolean)
+      ])];
+
+      const items = [
+        { key: 'ALL', label: 'Herkes' },
+        ...dynamicPeople.map(p => ({ key: p, label: p }))
+      ];
+
+      bar.innerHTML = items.map(item => {
+        const active = personFilter === item.key;
+        return `
+          <button
+            onclick="setPersonFilter('${escapeJs(item.key)}')"
+            class="text-[11px] px-2.5 py-1 rounded-full shrink-0 border transition ${
+              active
+                ? 'bg-slate-800 text-white border-slate-800 font-medium'
+                : 'bg-white text-slate-600 border-slate-200'
+            }"
+          >
+            ${escapeHtml(item.label)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectAssignee(person) {
+      const input = document.getElementById('assigneeInput');
+      if (selectedAssignee.toLowerCase() === person.toLowerCase()) {
+        selectedAssignee = '';
+        input.value = '';
+      } else {
+        selectedAssignee = person;
+        input.value = person;
+      }
+      renderAssigneeChipsOnly();
+    }
+
+    function setPersonFilter(person) {
+      personFilter = person;
+      renderPersonFilterBar();
+      renderTasks();
+    }
+
     function fallbackToLocal() {
       document.getElementById('demoBanner').classList.remove('hidden');
       document.getElementById('statusText').textContent = 'Yerel test modu (Sadece bu cihaz)';
       loadLocalTasks();
+      renderChips();
       renderTasks();
     }
 
@@ -208,11 +363,12 @@
           (snapshot) => {
             tasks = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
             document.getElementById('statusText').textContent = '● Canlı (Anlık senkronize)';
+            renderPersonFilterBar();
             renderTasks();
           },
           (error) => {
-            console.error("Firestore hatası:", error);
-            document.getElementById('statusText').textContent = 'Bağlantı hatası (Firestore açıldı mı?)';
+            console.error('Firestore hatası:', error);
+            document.getElementById('statusText').textContent = 'Bağlantı hatası';
           }
         );
     }
@@ -231,13 +387,17 @@
         category,
         priority,
         assignee,
-        addedBy: userName || 'Birisi',
+        addedBy: userName || 'Belirtilmedi',
+        completedBy: null,
+        completedAt: null,
         done: false,
         createdAt: Date.now()
       };
 
       input.value = '';
       document.getElementById('assigneeInput').value = '';
+      selectedAssignee = '';
+      renderAssigneeChipsOnly();
 
       if (db) {
         await db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler').add(newTask);
@@ -245,25 +405,36 @@
         newTask.id = String(Date.now());
         tasks.unshift(newTask);
         saveLocalTasks();
+        renderPersonFilterBar();
         renderTasks();
       }
     }
 
     async function toggleTask(id, currentStatus) {
+      const nextDone = !currentStatus;
+      const patch = {
+        done: nextDone,
+        completedBy: nextDone ? (userName || 'Birisi') : null,
+        completedAt: nextDone ? Date.now() : null
+      };
+
       if (db) {
-        await db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler').doc(id).update({
-          done: !currentStatus
-        });
+        await db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler').doc(id).update(patch);
       } else {
         const t = tasks.find(item => item.id === id);
-        if (t) t.done = !currentStatus;
+        if (t) Object.assign(t, patch);
         saveLocalTasks();
         renderTasks();
       }
     }
 
     async function deleteTask(id) {
-      if (!confirm('Bu görevi silmek istiyor musun?')) return;
+      const target = tasks.find(t => t.id === id);
+      if (!target) return;
+
+      const snapshotCopy = { ...target };
+      delete snapshotCopy.id;
+
       if (db) {
         await db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler').doc(id).delete();
       } else {
@@ -271,11 +442,23 @@
         saveLocalTasks();
         renderTasks();
       }
+
+      showUndoToast({
+        mode: 'single',
+        items: [{ id, data: snapshotCopy }],
+        message: `"${target.text}" silindi.`
+      });
     }
 
     async function clearCompleted() {
       const completed = tasks.filter(t => t.done);
-      if (!completed.length || !confirm(`${completed.length} tamamlanan görev silinsin mi?`)) return;
+      if (!completed.length) return;
+
+      const items = completed.map(t => {
+        const copy = { ...t };
+        delete copy.id;
+        return { id: t.id, data: copy };
+      });
 
       if (db) {
         const batch = db.batch();
@@ -287,16 +470,54 @@
         saveLocalTasks();
         renderTasks();
       }
+
+      showUndoToast({
+        mode: 'batch',
+        items,
+        message: `${completed.length} tamamlanan görev silindi.`
+      });
+    }
+
+    function showUndoToast(payload) {
+      undoPayload = payload;
+      if (undoTimer) clearTimeout(undoTimer);
+      document.getElementById('undoText').textContent = payload.message;
+      document.getElementById('undoToast').classList.remove('hidden');
+
+      undoTimer = setTimeout(() => {
+        hideUndoToast();
+      }, 5000);
+    }
+
+    function hideUndoToast() {
+      undoPayload = null;
+      document.getElementById('undoToast').classList.add('hidden');
+    }
+
+    async function undoDelete() {
+      if (!undoPayload) return;
+      const payload = undoPayload;
+      hideUndoToast();
+
+      if (db) {
+        const batch = db.batch();
+        const ref = db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler');
+        payload.items.forEach(item => batch.set(ref.doc(item.id), item.data));
+        await batch.commit();
+      } else {
+        payload.items.forEach(item => tasks.push({ id: item.id, ...item.data }));
+        saveLocalTasks();
+        renderTasks();
+      }
     }
 
     function setFilter(filter) {
       currentFilter = filter;
       document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === filter) {
-          btn.className = 'filter-btn bg-indigo-600 text-white text-xs font-medium px-3 py-1.5 rounded-full transition';
-        } else {
-          btn.className = 'filter-btn bg-white text-slate-600 border border-slate-200 text-xs font-medium px-3 py-1.5 rounded-full transition';
-        }
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-btn bg-indigo-600 text-white text-xs font-medium px-3 py-1.5 rounded-full transition'
+          : 'filter-btn bg-white text-slate-600 border border-slate-200 text-xs font-medium px-3 py-1.5 rounded-full transition';
       });
       renderTasks();
     }
@@ -308,8 +529,11 @@
       const clearWrap = document.getElementById('clearCompletedWrap');
 
       let filtered = tasks;
-      if (currentFilter === 'aktif') filtered = tasks.filter(t => !t.done);
-      if (currentFilter === 'tamamlandi') filtered = tasks.filter(t => t.done);
+      if (currentFilter === 'aktif') filtered = filtered.filter(t => !t.done);
+      if (currentFilter === 'tamamlandi') filtered = filtered.filter(t => t.done);
+      if (personFilter !== 'ALL') {
+        filtered = filtered.filter(t => (t.assignee || '').toLowerCase() === personFilter.toLowerCase());
+      }
 
       filtered = [...filtered].sort((a, b) => {
         if (a.done !== b.done) return a.done ? 1 : -1;
@@ -334,6 +558,10 @@
       listEl.innerHTML = filtered.map(task => {
         const icon = categoryIcons[task.category] || '📌';
         const isUrgent = task.priority === 'Acil' && !task.done;
+        const doneMeta = task.done && task.completedBy
+          ? `✓ ${escapeHtml(task.completedBy)} (${formatTime(task.completedAt)})`
+          : `Ekleyen: ${escapeHtml(task.addedBy || 'Belirtilmedi')}`;
+
         return `
           <div class="task-enter bg-white rounded-2xl p-3.5 shadow-sm border ${isUrgent ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200/70'} flex items-start gap-3 transition">
             <button
@@ -357,7 +585,7 @@
                 <span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${icon} ${escapeHtml(task.category || 'Diğer')}</span>
                 ${isUrgent ? '<span class="text-[11px] bg-rose-100 text-rose-700 font-semibold px-2 py-0.5 rounded-md">Acil</span>' : ''}
                 ${task.assignee ? `<span class="text-[11px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md">👤 ${escapeHtml(task.assignee)}</span>` : ''}
-                <span class="text-[10px] text-slate-400 ml-auto">${formatTime(task.createdAt)}</span>
+                <span class="text-[10px] text-slate-400 ml-auto">${doneMeta} · ${formatTime(task.createdAt)}</span>
               </div>
             </div>
           </div>
@@ -368,6 +596,7 @@
     function openRoomModal() {
       document.getElementById('modalRoomInput').value = roomCode;
       document.getElementById('modalNameInput').value = userName;
+      document.getElementById('modalMembersInput').value = members.join(', ');
       document.getElementById('roomModal').classList.remove('hidden');
     }
 
@@ -378,18 +607,29 @@
     function saveRoomSettings() {
       const newRoom = document.getElementById('modalRoomInput').value.trim();
       const newName = document.getElementById('modalNameInput').value.trim();
+      const parsedMembers = document.getElementById('modalMembersInput').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
       if (!newRoom) return;
 
+      const roomChanged = newRoom.toLowerCase() !== roomCode.toLowerCase();
       roomCode = newRoom;
       userName = newName;
+      members = parsedMembers.length ? parsedMembers : ['Ortak'];
+
       localStorage.setItem('ortak_gorev_oda', roomCode);
       localStorage.setItem('ortak_gorev_isim', userName);
-      document.getElementById('roomBadge').textContent = `Oda: ${roomCode}`;
+      localStorage.setItem('ortak_gorev_kisiler', JSON.stringify(members));
+
+      updateHeaderMeta();
+      renderChips();
       closeRoomModal();
 
-      if (db) {
+      if (db && roomChanged) {
         subscribeToRoom();
-      } else {
+      } else if (!db) {
         loadLocalTasks();
         renderTasks();
       }
@@ -399,6 +639,10 @@
       return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
     function formatTime(ts) {
