@@ -39,14 +39,17 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button
-          id="roomBadge"
-          onclick="openRoomModal()"
-          class="bg-indigo-500/80 hover:bg-indigo-500 px-2.5 py-1 rounded-full text-xs font-medium transition"
-        >
+        <button onclick="openStatsModal()" class="bg-indigo-500/80 hover:bg-indigo-500 px-2.5 py-1 rounded-full text-xs font-medium transition">
+          Özet
+        </button>
+        <button id="roomBadge" onclick="openRoomModal()" class="bg-indigo-500/80 hover:bg-indigo-500 px-2.5 py-1 rounded-full text-xs font-medium transition">
           Oda: -
         </button>
       </div>
+    </div>
+    <div id="urgentBanner" class="hidden bg-rose-600 text-white text-xs px-4 py-2 flex items-center justify-between gap-2">
+      <span id="urgentBannerText" class="font-medium truncate">Yeni acil görev eklendi!</span>
+      <button onclick="dismissUrgentBanner()" class="text-white/90 hover:text-white font-bold shrink-0">✕</button>
     </div>
   </header>
 
@@ -87,7 +90,17 @@
         </select>
       </div>
 
-      <!-- Hızlı Kişi Seçimi (Chips) -->
+      <div class="grid grid-cols-2 gap-2">
+        <input id="dueDateInput" type="date" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-xs text-slate-700 focus:outline-none" />
+        <select id="repeatSelect" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-xs text-slate-700 focus:outline-none">
+          <option value="none">🔁 Tek Seferlik</option>
+          <option value="daily">🔁 Günlük</option>
+          <option value="weekly">🔁 Haftalık</option>
+          <option value="monthly">🔁 Aylık</option>
+        </select>
+      </div>
+
+      <!-- Hızlı Kişi Seçimi -->
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-medium text-slate-500">Kime atanacak?</span>
@@ -113,11 +126,9 @@
         </div>
         <span id="taskCount" class="text-xs text-slate-500 font-medium whitespace-nowrap">0 yapılacak</span>
       </div>
-
       <div id="personFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
     </div>
 
-    <!-- Görev Listesi -->
     <div id="taskList" class="space-y-2.5"></div>
 
     <div id="emptyState" class="hidden text-center py-12">
@@ -141,30 +152,73 @@
     </button>
   </div>
 
-  <!-- Oda & Kişi Ayarı Modalı -->
+  <!-- Oda & PIN Ayarı Modalı -->
   <div id="roomModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
-      <h2 class="text-base font-bold text-slate-800">Oda ve Kullanıcı Ayarı</h2>
-      <p class="text-xs text-slate-500">
-        Aynı <strong>Oda Kodu</strong>nu giren kişiler görevleri canlı görür. Hızlı seçim listesine evdeki isimleri ekleyebilirsin.
-      </p>
+      <h2 class="text-base font-bold text-slate-800">Oda, PIN ve Kullanıcı Ayarı</h2>
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Oda Kodu</label>
-          <input id="modalRoomInput" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="modalRoomInput" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Senin Adın (Ekleyen / Tamamlayan kaydı)</label>
-          <input id="modalNameInput" type="text" placeholder="Örn: Furkan" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label class="block text-xs font-medium text-slate-600 mb-1">Oda PIN'i (İsteğe bağlı, 4-6 hane)</label>
+          <input id="modalPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Boş bırakılabilir" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Senin Adın</label>
+          <input id="modalNameInput" type="text" placeholder="Örn: Furkan" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Hızlı Kişiler (Virgülle ayır)</label>
-          <input id="modalMembersInput" type="text" placeholder="Ortak, Furkan, Eş" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="modalMembersInput" type="text" placeholder="Ortak, Furkan, Eş" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeRoomModal()" class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 rounded-xl">Vazgeç</button>
         <button onclick="saveRoomSettings()" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-xl">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Görev Detay / Not & Alt Adımlar Modalı -->
+  <div id="detailModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="detailTitle" class="text-base font-bold text-slate-800 truncate">Görev Detayı</h2>
+        <button onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-600 mb-1">Not</label>
+        <textarea id="detailNoteInput" rows="2" placeholder="Kısa not veya detay..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs font-medium text-slate-600">Alt Adımlar (Checklist)</label>
+        <div class="flex gap-2">
+          <input id="subtaskInput" type="text" placeholder="Örn: 2L süt" class="flex-1 border border-slate-300 rounded-xl px-3 py-1.5 text-sm" />
+          <button onclick="addSubtask()" class="bg-slate-800 text-white text-xs font-semibold px-3 rounded-xl">Ekle</button>
+        </div>
+        <div id="subtaskList" class="space-y-1.5"></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeDetailModal()" class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 rounded-xl">Kapat</button>
+        <button onclick="saveTaskDetails()" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-xl">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Özet & Dışa Aktar Modalı -->
+  <div id="statsModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-800">Haftalık Özet & Yedek</h2>
+        <button onclick="closeStatsModal()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+      </div>
+      <div id="statsContent" class="grid grid-cols-2 gap-2.5 text-center"></div>
+      <div id="statsByPerson" class="space-y-1.5 text-xs text-slate-600"></div>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button onclick="exportTasks('json')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold py-2.5 rounded-xl">JSON İndir</button>
+        <button onclick="exportTasks('csv')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold py-2.5 rounded-xl">CSV İndir</button>
       </div>
     </div>
   </div>
@@ -184,14 +238,19 @@
     let db = null;
     let unsubscribe = null;
     let tasks = [];
+    let knownIds = new Set();
+    let initialSnapshotLoaded = false;
+
     let currentFilter = 'aktif';
     let personFilter = 'ALL';
     let roomCode = localStorage.getItem('ortak_gorev_oda') || 'ev123';
+    let roomPinHash = localStorage.getItem(`ortak_pin_${roomCode.toLowerCase()}`) || '';
     let userName = localStorage.getItem('ortak_gorev_isim') || '';
     let members = JSON.parse(localStorage.getItem('ortak_gorev_kisiler') || '["Ortak"]');
     let selectedAssignee = '';
 
-    // Geri al (Undo) durumu
+    let editingTaskId = null;
+    let editingSubtasks = [];
     let undoPayload = null;
     let undoTimer = null;
 
@@ -203,7 +262,13 @@
       'Diğer': '📌'
     };
 
-    // Tek dosyada PWA ikonu ve manifest oluşturma
+    const repeatLabels = {
+      none: '',
+      daily: 'Günlük',
+      weekly: 'Haftalık',
+      monthly: 'Aylık'
+    };
+
     function setupPwaAssets() {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
@@ -229,7 +294,62 @@
       document.getElementById('dynamicManifest').href = URL.createObjectURL(manifestBlob);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    async function sha256(text) {
+      if (!text) return '';
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getQueueKey() {
+      return `ortak_queue_${roomCode.toLowerCase()}`;
+    }
+
+    function getQueue() {
+      return JSON.parse(localStorage.getItem(getQueueKey()) || '[]');
+    }
+
+    function pushQueue(op) {
+      const q = getQueue();
+      q.push(op);
+      localStorage.setItem(getQueueKey(), JSON.stringify(q));
+      updateConnectionStatus();
+    }
+
+    async function flushQueue() {
+      if (!db || !navigator.onLine) return;
+      const q = getQueue();
+      if (!q.length) return;
+      const ref = db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler');
+      const remaining = [];
+      for (const op of q) {
+        try {
+          if (op.type === 'add') await ref.add(op.data);
+          if (op.type === 'update') await ref.doc(op.id).set(op.data, { merge: true });
+          if (op.type === 'delete') await ref.doc(op.id).delete();
+        } catch {
+          remaining.push(op);
+        }
+      }
+      localStorage.setItem(getQueueKey(), JSON.stringify(remaining));
+      updateConnectionStatus();
+    }
+
+    function updateConnectionStatus() {
+      const qLen = getQueue().length;
+      const lockIcon = roomPinHash ? '🔒 ' : '';
+      if (!db) {
+        document.getElementById('statusText').textContent = `${lockIcon}Yerel test modu`;
+        return;
+      }
+      if (!navigator.onLine) {
+        document.getElementById('statusText').textContent = `${lockIcon}Çevrimdışı (${qLen} bekleyen)`;
+        return;
+      }
+      document.getElementById('statusText').textContent =
+        qLen > 0 ? `${lockIcon}Senkronize ediliyor (${qLen})...` : `${lockIcon}● Canlı (Anlık senkronize)`;
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
       setupPwaAssets();
       updateHeaderMeta();
       renderChips();
@@ -241,12 +361,19 @@
         selectedAssignee = e.target.value.trim();
         renderAssigneeChipsOnly();
       });
+      window.addEventListener('online', () => {
+        flushQueue();
+        updateConnectionStatus();
+      });
+      window.addEventListener('offline', updateConnectionStatus);
 
       if (isFirebaseConfigured) {
         try {
           firebase.initializeApp(firebaseConfig);
           db = firebase.firestore();
+          await verifyRoomPinIfNeeded();
           subscribeToRoom();
+          flushQueue();
         } catch (err) {
           console.error(err);
           fallbackToLocal();
@@ -256,9 +383,34 @@
       }
     });
 
+    async function verifyRoomPinIfNeeded() {
+      const roomRef = db.collection('odalar').doc(roomCode.toLowerCase());
+      const snap = await roomRef.get();
+      const remoteHash = snap.exists ? (snap.data().pinHash || '') : '';
+      const sessionKey = `ortak_pin_ok_${roomCode.toLowerCase()}`;
+      const localOk = sessionStorage.getItem(sessionKey) === '1';
+
+      if (remoteHash && !localOk) {
+        const entered = prompt(`"${roomCode}" odası PIN korumalı. PIN girin:`);
+        const enteredHash = await sha256((entered || '').trim());
+        if (enteredHash !== remoteHash) {
+          alert('Hatalı PIN. Varsayılan ev123 odasına geçiliyor.');
+          roomCode = 'ev123';
+          localStorage.setItem('ortak_gorev_oda', roomCode);
+          updateHeaderMeta();
+          return;
+        }
+        sessionStorage.setItem(sessionKey, '1');
+        roomPinHash = remoteHash;
+      } else if (remoteHash) {
+        roomPinHash = remoteHash;
+      }
+    }
+
     function updateHeaderMeta() {
       document.getElementById('roomBadge').textContent = `Oda: ${roomCode}`;
       document.getElementById('activeUserLabel').textContent = userName ? `Sen: ${userName}` : 'Adını ayarla';
+      updateConnectionStatus();
     }
 
     function renderChips() {
@@ -288,15 +440,8 @@
 
     function renderPersonFilterBar() {
       const bar = document.getElementById('personFilterBar');
-      const dynamicPeople = [...new Set([
-        ...members,
-        ...tasks.map(t => t.assignee).filter(Boolean)
-      ])];
-
-      const items = [
-        { key: 'ALL', label: 'Herkes' },
-        ...dynamicPeople.map(p => ({ key: p, label: p }))
-      ];
+      const dynamicPeople = [...new Set([...members, ...tasks.map(t => t.assignee).filter(Boolean)])];
+      const items = [{ key: 'ALL', label: 'Herkes' }, ...dynamicPeople.map(p => ({ key: p, label: p }))];
 
       bar.innerHTML = items.map(item => {
         const active = personFilter === item.key;
@@ -304,9 +449,7 @@
           <button
             onclick="setPersonFilter('${escapeJs(item.key)}')"
             class="text-[11px] px-2.5 py-1 rounded-full shrink-0 border transition ${
-              active
-                ? 'bg-slate-800 text-white border-slate-800 font-medium'
-                : 'bg-white text-slate-600 border-slate-200'
+              active ? 'bg-slate-800 text-white border-slate-800 font-medium' : 'bg-white text-slate-600 border-slate-200'
             }"
           >
             ${escapeHtml(item.label)}
@@ -335,24 +478,26 @@
 
     function fallbackToLocal() {
       document.getElementById('demoBanner').classList.remove('hidden');
-      document.getElementById('statusText').textContent = 'Yerel test modu (Sadece bu cihaz)';
       loadLocalTasks();
+      updateConnectionStatus();
       renderChips();
       renderTasks();
     }
 
     function loadLocalTasks() {
-      const saved = localStorage.getItem(`gorevler_${roomCode}`);
+      const saved = localStorage.getItem(`gorevler_${roomCode.toLowerCase()}`);
       tasks = saved ? JSON.parse(saved) : [];
     }
 
     function saveLocalTasks() {
-      localStorage.setItem(`gorevler_${roomCode}`, JSON.stringify(tasks));
+      localStorage.setItem(`gorevler_${roomCode.toLowerCase()}`, JSON.stringify(tasks));
     }
 
     function subscribeToRoom() {
       if (unsubscribe) unsubscribe();
-      document.getElementById('statusText').textContent = 'Bağlanıyor...';
+      initialSnapshotLoaded = false;
+      knownIds.clear();
+      updateConnectionStatus();
 
       unsubscribe = db
         .collection('odalar')
@@ -361,8 +506,15 @@
         .orderBy('createdAt', 'desc')
         .onSnapshot(
           (snapshot) => {
-            tasks = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            document.getElementById('statusText').textContent = '● Canlı (Anlık senkronize)';
+            const nextTasks = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            if (initialSnapshotLoaded) {
+              const newUrgent = nextTasks.find(t => !knownIds.has(t.id) && !t.done && t.priority === 'Acil');
+              if (newUrgent) showUrgentBanner(newUrgent);
+            }
+            knownIds = new Set(nextTasks.map(t => t.id));
+            initialSnapshotLoaded = true;
+            tasks = nextTasks;
+            updateConnectionStatus();
             renderPersonFilterBar();
             renderTasks();
           },
@@ -373,6 +525,25 @@
         );
     }
 
+    function showUrgentBanner(task) {
+      const banner = document.getElementById('urgentBanner');
+      document.getElementById('urgentBannerText').textContent =
+        `🚨 Yeni acil görev: ${task.text}${task.assignee ? ` (${task.assignee})` : ''}`;
+      banner.classList.remove('hidden');
+    }
+
+    function dismissUrgentBanner() {
+      document.getElementById('urgentBanner').classList.add('hidden');
+    }
+
+    function computeNextDueDate(currentDue, repeat) {
+      const base = currentDue ? new Date(`${currentDue}T12:00:00`) : new Date();
+      if (repeat === 'daily') base.setDate(base.getDate() + 1);
+      if (repeat === 'weekly') base.setDate(base.getDate() + 7);
+      if (repeat === 'monthly') base.setMonth(base.getMonth() + 1);
+      return base.toISOString().slice(0, 10);
+    }
+
     async function addTask() {
       const input = document.getElementById('taskInput');
       const text = input.value.trim();
@@ -380,12 +551,18 @@
 
       const category = document.getElementById('categorySelect').value;
       const priority = document.getElementById('prioritySelect').value;
+      const dueDate = document.getElementById('dueDateInput').value || '';
+      const repeat = document.getElementById('repeatSelect').value || 'none';
       const assignee = document.getElementById('assigneeInput').value.trim();
 
       const newTask = {
         text,
         category,
         priority,
+        dueDate,
+        repeat,
+        note: '',
+        subtasks: [],
         assignee,
         addedBy: userName || 'Belirtilmedi',
         completedBy: null,
@@ -396,11 +573,19 @@
 
       input.value = '';
       document.getElementById('assigneeInput').value = '';
+      document.getElementById('dueDateInput').value = '';
+      document.getElementById('repeatSelect').value = 'none';
       selectedAssignee = '';
       renderAssigneeChipsOnly();
 
-      if (db) {
+      if (db && navigator.onLine) {
         await db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler').add(newTask);
+      } else if (db) {
+        const tempId = `local_${Date.now()}`;
+        tasks.unshift({ id: tempId, ...newTask });
+        saveLocalTasks();
+        pushQueue({ type: 'add', data: newTask });
+        renderTasks();
       } else {
         newTask.id = String(Date.now());
         tasks.unshift(newTask);
@@ -411,6 +596,7 @@
     }
 
     async function toggleTask(id, currentStatus) {
+      const task = tasks.find(t => t.id === id);
       const nextDone = !currentStatus;
       const patch = {
         done: nextDone,
@@ -418,12 +604,30 @@
         completedAt: nextDone ? Date.now() : null
       };
 
-      if (db) {
-        await db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler').doc(id).update(patch);
+      if (db && navigator.onLine) {
+        const ref = db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler');
+        await ref.doc(id).update(patch);
+        if (nextDone && task && task.repeat && task.repeat !== 'none') {
+          await ref.add({
+            text: task.text,
+            category: task.category || 'Diğer',
+            priority: task.priority || 'Normal',
+            dueDate: computeNextDueDate(task.dueDate, task.repeat),
+            repeat: task.repeat,
+            note: task.note || '',
+            subtasks: (task.subtasks || []).map(s => ({ text: s.text, done: false })),
+            assignee: task.assignee || '',
+            addedBy: userName || task.addedBy || 'Otomatik',
+            completedBy: null,
+            completedAt: null,
+            done: false,
+            createdAt: Date.now()
+          });
+        }
       } else {
-        const t = tasks.find(item => item.id === id);
-        if (t) Object.assign(t, patch);
+        if (task) Object.assign(task, patch);
         saveLocalTasks();
+        if (db) pushQueue({ type: 'update', id, data: patch });
         renderTasks();
       }
     }
@@ -435,11 +639,12 @@
       const snapshotCopy = { ...target };
       delete snapshotCopy.id;
 
-      if (db) {
+      if (db && navigator.onLine) {
         await db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler').doc(id).delete();
       } else {
         tasks = tasks.filter(item => item.id !== id);
         saveLocalTasks();
+        if (db) pushQueue({ type: 'delete', id });
         renderTasks();
       }
 
@@ -460,7 +665,7 @@
         return { id: t.id, data: copy };
       });
 
-      if (db) {
+      if (db && navigator.onLine) {
         const batch = db.batch();
         const ref = db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler');
         completed.forEach(t => batch.delete(ref.doc(t.id)));
@@ -468,6 +673,7 @@
       } else {
         tasks = tasks.filter(t => !t.done);
         saveLocalTasks();
+        if (db) completed.forEach(t => pushQueue({ type: 'delete', id: t.id }));
         renderTasks();
       }
 
@@ -483,10 +689,7 @@
       if (undoTimer) clearTimeout(undoTimer);
       document.getElementById('undoText').textContent = payload.message;
       document.getElementById('undoToast').classList.remove('hidden');
-
-      undoTimer = setTimeout(() => {
-        hideUndoToast();
-      }, 5000);
+      undoTimer = setTimeout(hideUndoToast, 5000);
     }
 
     function hideUndoToast() {
@@ -499,7 +702,7 @@
       const payload = undoPayload;
       hideUndoToast();
 
-      if (db) {
+      if (db && navigator.onLine) {
         const batch = db.batch();
         const ref = db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler');
         payload.items.forEach(item => batch.set(ref.doc(item.id), item.data));
@@ -509,6 +712,90 @@
         saveLocalTasks();
         renderTasks();
       }
+    }
+
+    function openDetailModal(id) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      editingTaskId = id;
+      editingSubtasks = JSON.parse(JSON.stringify(task.subtasks || []));
+      document.getElementById('detailTitle').textContent = task.text;
+      document.getElementById('detailNoteInput').value = task.note || '';
+      document.getElementById('subtaskInput').value = '';
+      renderSubtasks();
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      editingTaskId = null;
+      editingSubtasks = [];
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function addSubtask() {
+      const input = document.getElementById('subtaskInput');
+      const val = input.value.trim();
+      if (!val) return;
+      editingSubtasks.push({ text: val, done: false });
+      input.value = '';
+      renderSubtasks();
+    }
+
+    function toggleSubtask(idx) {
+      editingSubtasks[idx].done = !editingSubtasks[idx].done;
+      renderSubtasks();
+    }
+
+    function removeSubtask(idx) {
+      editingSubtasks.splice(idx, 1);
+      renderSubtasks();
+    }
+
+    function renderSubtasks() {
+      const el = document.getElementById('subtaskList');
+      if (!editingSubtasks.length) {
+        el.innerHTML = '<p class="text-xs text-slate-400">Henüz alt adım yok.</p>';
+        return;
+      }
+      el.innerHTML = editingSubtasks.map((s, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+          <button type="button" onclick="toggleSubtask(${idx})" class="flex items-center gap-2 text-left flex-1 min-w-0">
+            <span class="w-4 h-4 rounded border flex items-center justify-center text-[10px] ${s.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300'}">${s.done ? '✓' : ''}</span>
+            <span class="text-xs truncate ${s.done ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(s.text)}</span>
+          </button>
+          <button type="button" onclick="removeSubtask(${idx})" class="text-slate-400 hover:text-rose-500 text-xs">✕</button>
+        </div>
+      `).join('');
+    }
+
+    async function saveTaskDetails() {
+      if (!editingTaskId) return;
+      const patch = {
+        note: document.getElementById('detailNoteInput').value.trim(),
+        subtasks: editingSubtasks
+      };
+      const id = editingTaskId;
+      closeDetailModal();
+
+      if (db && navigator.onLine) {
+        await db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler').doc(id).update(patch);
+      } else {
+        const t = tasks.find(item => item.id === id);
+        if (t) Object.assign(t, patch);
+        saveLocalTasks();
+        if (db) pushQueue({ type: 'update', id, data: patch });
+        renderTasks();
+      }
+    }
+
+    function getDueBadge(task) {
+      if (!task.dueDate || task.done) return '';
+      const today = new Date().toISOString().slice(0, 10);
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      if (task.dueDate < today) return '<span class="text-[11px] bg-rose-100 text-rose-700 font-semibold px-2 py-0.5 rounded-md">Gecikmiş</span>';
+      if (task.dueDate === today) return '<span class="text-[11px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-md">Bugün</span>';
+      if (task.dueDate === tomorrow) return '<span class="text-[11px] bg-sky-100 text-sky-700 px-2 py-0.5 rounded-md">Yarın</span>';
+      return `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">📅 ${escapeHtml(task.dueDate)}</span>`;
     }
 
     function setFilter(filter) {
@@ -558,6 +845,9 @@
       listEl.innerHTML = filtered.map(task => {
         const icon = categoryIcons[task.category] || '📌';
         const isUrgent = task.priority === 'Acil' && !task.done;
+        const subs = task.subtasks || [];
+        const subsDone = subs.filter(s => s.done).length;
+        const repLabel = repeatLabels[task.repeat] || '';
         const doneMeta = task.done && task.completedBy
           ? `✓ ${escapeHtml(task.completedBy)} (${formatTime(task.completedAt)})`
           : `Ekleyen: ${escapeHtml(task.addedBy || 'Belirtilmedi')}`;
@@ -575,15 +865,23 @@
 
             <div class="flex-1 min-w-0">
               <div class="flex items-start justify-between gap-2">
-                <p class="text-sm font-medium leading-snug break-words ${task.done ? 'line-through text-slate-400' : 'text-slate-800'}">
+                <p onclick="openDetailModal('${task.id}')" class="cursor-pointer text-sm font-medium leading-snug break-words ${task.done ? 'line-through text-slate-400' : 'text-slate-800'}">
                   ${escapeHtml(task.text)}
                 </p>
-                <button onclick="deleteTask('${task.id}')" class="text-slate-300 hover:text-rose-500 text-sm px-1 shrink-0" title="Sil">✕</button>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="openDetailModal('${task.id}')" class="text-slate-400 hover:text-indigo-600 text-xs px-1" title="Not / Alt Adımlar">📝</button>
+                  <button onclick="deleteTask('${task.id}')" class="text-slate-300 hover:text-rose-500 text-sm px-1" title="Sil">✕</button>
+                </div>
               </div>
+
+              ${task.note ? `<p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(task.note)}</p>` : ''}
 
               <div class="flex flex-wrap items-center gap-1.5 mt-2">
                 <span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${icon} ${escapeHtml(task.category || 'Diğer')}</span>
                 ${isUrgent ? '<span class="text-[11px] bg-rose-100 text-rose-700 font-semibold px-2 py-0.5 rounded-md">Acil</span>' : ''}
+                ${getDueBadge(task)}
+                ${repLabel ? `<span class="text-[11px] bg-violet-50 text-violet-700 px-2 py-0.5 rounded-md">🔁 ${repLabel}</span>` : ''}
+                ${subs.length ? `<span class="text-[11px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md">☑ ${subsDone}/${subs.length}</span>` : ''}
                 ${task.assignee ? `<span class="text-[11px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md">👤 ${escapeHtml(task.assignee)}</span>` : ''}
                 <span class="text-[10px] text-slate-400 ml-auto">${doneMeta} · ${formatTime(task.createdAt)}</span>
               </div>
@@ -595,6 +893,7 @@
 
     function openRoomModal() {
       document.getElementById('modalRoomInput').value = roomCode;
+      document.getElementById('modalPinInput').value = '';
       document.getElementById('modalNameInput').value = userName;
       document.getElementById('modalMembersInput').value = members.join(', ');
       document.getElementById('roomModal').classList.remove('hidden');
@@ -604,14 +903,12 @@
       document.getElementById('roomModal').classList.add('hidden');
     }
 
-    function saveRoomSettings() {
+    async function saveRoomSettings() {
       const newRoom = document.getElementById('modalRoomInput').value.trim();
+      const rawPin = document.getElementById('modalPinInput').value.trim();
       const newName = document.getElementById('modalNameInput').value.trim();
       const parsedMembers = document.getElementById('modalMembersInput').value
-        .split(',')
-        .map(s => s.trim())
-        .filter(Boolean);
-
+        .split(',').map(s => s.trim()).filter(Boolean);
       if (!newRoom) return;
 
       const roomChanged = newRoom.toLowerCase() !== roomCode.toLowerCase();
@@ -623,16 +920,78 @@
       localStorage.setItem('ortak_gorev_isim', userName);
       localStorage.setItem('ortak_gorev_kisiler', JSON.stringify(members));
 
+      if (db && rawPin) {
+        const hash = await sha256(rawPin);
+        await db.collection('odalar').doc(roomCode.toLowerCase()).set({ pinHash: hash }, { merge: true });
+        sessionStorage.setItem(`ortak_pin_ok_${roomCode.toLowerCase()}`, '1');
+        roomPinHash = hash;
+      }
+
       updateHeaderMeta();
       renderChips();
       closeRoomModal();
 
       if (db && roomChanged) {
+        await verifyRoomPinIfNeeded();
         subscribeToRoom();
       } else if (!db) {
         loadLocalTasks();
         renderTasks();
       }
+    }
+
+    function openStatsModal() {
+      const weekAgo = Date.now() - 7 * 86400000;
+      const openCount = tasks.filter(t => !t.done).length;
+      const urgentOpen = tasks.filter(t => !t.done && t.priority === 'Acil').length;
+      const doneWeek = tasks.filter(t => t.done && (t.completedAt || 0) >= weekAgo).length;
+      const totalDone = tasks.filter(t => t.done).length;
+
+      document.getElementById('statsContent').innerHTML = `
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70"><div class="text-xl font-bold text-indigo-600">${openCount}</div><div class="text-[11px] text-slate-500">Açık Görev</div></div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70"><div class="text-xl font-bold text-rose-600">${urgentOpen}</div><div class="text-[11px] text-slate-500">Açık Acil</div></div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70"><div class="text-xl font-bold text-emerald-600">${doneWeek}</div><div class="text-[11px] text-slate-500">7 Gün Biten</div></div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70"><div class="text-xl font-bold text-slate-700">${totalDone}</div><div class="text-[11px] text-slate-500">Toplam Biten</div></div>
+      `;
+
+      const counts = {};
+      tasks.filter(t => t.done).forEach(t => {
+        const who = t.completedBy || t.assignee || 'Belirtilmedi';
+        counts[who] = (counts[who] || 0) + 1;
+      });
+      const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      document.getElementById('statsByPerson').innerHTML = rows.length
+        ? `<div class="font-semibold text-slate-700">Tamamlama Dağılımı</div>` + rows.map(([k, v]) => `<div class="flex justify-between bg-slate-50 px-3 py-1.5 rounded-lg"><span>${escapeHtml(k)}</span><strong>${v}</strong></div>`).join('')
+        : '<div class="text-slate-400">Henüz tamamlanan görev kaydı yok.</div>';
+
+      document.getElementById('statsModal').classList.remove('hidden');
+    }
+
+    function closeStatsModal() {
+      document.getElementById('statsModal').classList.add('hidden');
+    }
+
+    function exportTasks(type) {
+      const stamp = new Date().toISOString().slice(0, 10);
+      let content = '';
+      let mime = 'application/json';
+      let ext = 'json';
+
+      if (type === 'json') {
+        content = JSON.stringify({ room: roomCode, exportedAt: new Date().toISOString(), tasks }, null, 2);
+      } else {
+        mime = 'text/csv;charset=utf-8;';
+        ext = 'csv';
+        const header = ['id', 'text', 'category', 'priority', 'dueDate', 'repeat', 'assignee', 'addedBy', 'done', 'completedBy'];
+        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        content = [header.join(','), ...tasks.map(t => header.map(h => esc(t[h])).join(','))].join('\n');
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `gorevler_${roomCode}_${stamp}.${ext}`;
+      a.click();
     }
 
     function escapeHtml(str) {
