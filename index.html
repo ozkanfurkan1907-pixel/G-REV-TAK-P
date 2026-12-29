@@ -8,7 +8,6 @@
   <meta name="apple-mobile-web-app-title" content="Ortak Görevler" />
   <title>Ortak Görevler</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Firebase SDK (v10 Compat - En kolay ve stabil yöntem) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
@@ -27,7 +26,6 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen pb-24">
 
-  <!-- Üst Başlık & Oda Bilgisi -->
   <header class="bg-indigo-600 text-white sticky top-0 z-20 shadow-md">
     <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
       <div>
@@ -45,13 +43,10 @@
   </header>
 
   <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
-
-    <!-- Uyarı Bandı (Firebase girilmemişse) -->
     <div id="demoBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-xs rounded-xl p-3">
-      <strong>Test Modu:</strong> Firebase ayarları henüz girilmedi. Görevler şu an sadece bu cihazda saklanır. Herkesin görmesi için koddaki <code>firebaseConfig</code> alanını doldurun.
+      <strong>Test Modu:</strong> Firebase ayarları henüz girilmedi.
     </div>
 
-    <!-- Hızlı Görev Ekleme Kartı -->
     <div class="bg-white rounded-2xl shadow-sm p-4 border border-slate-200/70">
       <div class="flex gap-2 mb-3">
         <input
@@ -90,7 +85,6 @@
       </div>
     </div>
 
-    <!-- Filtre Sekmeleri -->
     <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1">
       <div class="flex gap-1.5" id="filterTabs">
         <button onclick="setFilter('aktif')" data-filter="aktif" class="filter-btn bg-indigo-600 text-white text-xs font-medium px-3 py-1.5 rounded-full transition">Yapılacaklar</button>
@@ -100,19 +94,14 @@
       <span id="taskCount" class="text-xs text-slate-500 font-medium whitespace-nowrap">0 görev</span>
     </div>
 
-    <!-- Görev Listesi -->
-    <div id="taskList" class="space-y-2.5">
-      <!-- Görevler JS ile buraya eklenecek -->
-    </div>
+    <div id="taskList" class="space-y-2.5"></div>
 
-    <!-- Boş Durum -->
     <div id="emptyState" class="hidden text-center py-12">
       <div class="text-4xl mb-2">✨</div>
       <p class="text-slate-500 text-sm font-medium">Burada henüz görev yok.</p>
       <p class="text-slate-400 text-xs mt-1">Yukarıdan yeni bir görev ekleyebilirsin.</p>
     </div>
 
-    <!-- Bitenleri Temizle Butonu -->
     <div id="clearCompletedWrap" class="hidden text-center pt-2">
       <button onclick="clearCompleted()" class="text-xs text-rose-600 hover:text-rose-700 font-medium underline underline-offset-2">
         Tamamlanan tüm görevleri sil
@@ -120,7 +109,6 @@
     </div>
   </main>
 
-  <!-- Oda / İsim Değiştirme Modalı -->
   <div id="roomModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
       <h2 class="text-base font-bold text-slate-800">Oda ve Kullanıcı Ayarı</h2>
@@ -145,19 +133,15 @@
   </div>
 
   <script>
-    // =====================================================================
-    // 1. BURAYA FIREBASE BİLGİLERİNİ YAPIŞTIR
-    // Firebase Console -> Proje Ayarları -> Web Uygulaması -> firebaseConfig
-    // =====================================================================
     const firebaseConfig = {
-      apiKey: "BURAYA_API_KEY",
-      authDomain: "BURAYA_AUTH_DOMAIN",
-      projectId: "BURAYA_PROJECT_ID",
-      storageBucket: "BURAYA_STORAGE_BUCKET",
-      messagingSenderId: "BURAYA_SENDER_ID",
-      appId: "BURAYA_APP_ID"
+      apiKey: "AIzaSyAyliv_39XHKMV1z1GWt2ZNR7pt7WhHxGQ",
+      authDomain: "gorev-takip-f161a.firebaseapp.com",
+      projectId: "gorev-takip-f161a",
+      storageBucket: "gorev-takip-f161a.firebasestorage.app",
+      messagingSenderId: "16238382646",
+      appId: "1:16238382646:web:f142c5e5bc64fdfaa81297",
+      measurementId: "G-4YHN0M8F07"
     };
-    // =====================================================================
 
     const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("BURAYA_");
     let db = null;
@@ -174,7 +158,6 @@
       'Diğer': '📌'
     };
 
-    // Başlangıç
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('roomBadge').textContent = `Oda: ${roomCode}`;
       document.getElementById('taskInput').addEventListener('keypress', (e) => {
@@ -212,7 +195,6 @@
       localStorage.setItem(`gorevler_${roomCode}`, JSON.stringify(tasks));
     }
 
-    // Firestore Canlı Dinleyici
     function subscribeToRoom() {
       if (unsubscribe) unsubscribe();
       document.getElementById('statusText').textContent = 'Bağlanıyor...';
@@ -230,12 +212,11 @@
           },
           (error) => {
             console.error("Firestore hatası:", error);
-            document.getElementById('statusText').textContent = 'Bağlantı hatası (Kuralları kontrol et)';
+            document.getElementById('statusText').textContent = 'Bağlantı hatası (Firestore açıldı mı?)';
           }
         );
     }
 
-    // Görev Ekle
     async function addTask() {
       const input = document.getElementById('taskInput');
       const text = input.value.trim();
@@ -268,7 +249,6 @@
       }
     }
 
-    // Tamamlandı İşaretle
     async function toggleTask(id, currentStatus) {
       if (db) {
         await db.collection('odalar').doc(roomCode.toLowerCase()).collection('gorevler').doc(id).update({
@@ -282,7 +262,6 @@
       }
     }
 
-    // Görev Sil
     async function deleteTask(id) {
       if (!confirm('Bu görevi silmek istiyor musun?')) return;
       if (db) {
@@ -294,7 +273,6 @@
       }
     }
 
-    // Tamamlananları Temizle
     async function clearCompleted() {
       const completed = tasks.filter(t => t.done);
       if (!completed.length || !confirm(`${completed.length} tamamlanan görev silinsin mi?`)) return;
@@ -311,7 +289,6 @@
       }
     }
 
-    // Filtre Değiştir
     function setFilter(filter) {
       currentFilter = filter;
       document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -324,7 +301,6 @@
       renderTasks();
     }
 
-    // Listeyi Ekrana Çiz
     function renderTasks() {
       const listEl = document.getElementById('taskList');
       const emptyEl = document.getElementById('emptyState');
@@ -335,7 +311,6 @@
       if (currentFilter === 'aktif') filtered = tasks.filter(t => !t.done);
       if (currentFilter === 'tamamlandi') filtered = tasks.filter(t => t.done);
 
-      // Acil görevleri üste al
       filtered = [...filtered].sort((a, b) => {
         if (a.done !== b.done) return a.done ? 1 : -1;
         if (a.priority === 'Acil' && b.priority !== 'Acil') return -1;
@@ -390,7 +365,6 @@
       }).join('');
     }
 
-    // Modal Kontrolleri
     function openRoomModal() {
       document.getElementById('modalRoomInput').value = roomCode;
       document.getElementById('modalNameInput').value = userName;
