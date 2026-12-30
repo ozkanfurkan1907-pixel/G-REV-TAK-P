@@ -1,11 +1,11 @@
 'use strict';
-const VERSION='3.0.0';
+const VERSION='4.0.0';
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='ortak-gorevler-'+encodeURIComponent(self.registration.scope)+'-';
 const CACHE=PREFIX+'v'+VERSION;
 const CORE=new URL('./index.html',SCOPE).href;
 const OPTIONAL=['manifest.webmanifest','icon-192.png','icon-512.png'].map(x=>new URL(x,SCOPE).href);
-const FirebaseSDK=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'];
+const FirebaseSDK=['app','firestore','auth','storage','messaging'].map(s=>'https://www.gstatic.com/firebasejs/10.12.2/firebase-'+s+'-compat.js');
 async function network(request,ms=6500){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
  try{return await fetch(request,{signal:controller.signal})}finally{clearTimeout(timer)}
@@ -16,6 +16,8 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  // Only the self-contained HTML is critical. Missing icons or manifest do not block offline operation.
  await fetchCache(cache,CORE);
  await Promise.allSettled(OPTIONAL.map(url=>fetchCache(cache,url)));
+ // Cache core/auth SDKs when available; offline queue and page never depend on them in legacy mode.
+ await Promise.allSettled(FirebaseSDK.slice(0,3).map(url=>fetchCache(cache,url)));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -51,3 +53,16 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const res=await network(req);if(res.ok){await cache.put(req,res.clone());return res}return await cache.match(req)||res}catch{return await cache.match(req)||Response.error()}})());
 });
 self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const all=await self.clients.matchAll({type:'window',includeUncontrolled:true});const existing=all.find(c=>c.url.startsWith(self.registration.scope));if(existing)return existing.focus();return self.clients.openWindow('./')})())});
+
+// Enable only after completing the Firebase V4 setup and setting the web VAPID key in index.html.
+const PUSH_ENABLED=false;
+const firebaseConfig = {
+      apiKey: "AIzaSyAyliv_39XHKMV1z1GWt2ZNR7pt7WhHxGQ",
+      authDomain: "gorev-takip-f161a.firebaseapp.com",
+      projectId: "gorev-takip-f161a",
+      storageBucket: "gorev-takip-f161a.firebasestorage.app",
+      messagingSenderId: "16238382646",
+      appId: "1:16238382646:web:f142c5e5bc64fdfaa81297",
+      measurementId: "G-4YHN0M8F07"
+    };
+if(PUSH_ENABLED){try{importScripts(FirebaseSDK[0],FirebaseSDK[4]);firebase.initializeApp(firebaseConfig);firebase.messaging().onBackgroundMessage(payload=>{const d=payload.data||{};return self.registration.showNotification(d.title||'Ortak Görevler',{body:d.body||'Görev hatırlatması',tag:d.tag||'og-reminder',icon:'./icon-192.png'})})}catch(e){console.warn('Push initialization failed',e)}}

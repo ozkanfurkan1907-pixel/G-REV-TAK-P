@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Ortak Görevler",
   "short_name": "Görevler",
-  "description": "Ortak görevler, alışveriş, notlar ve gider yönetimi.",
+  "description": "Ortak görevler, onaylar, alışveriş, notlar, gider analizi ve çalışma alanları.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
