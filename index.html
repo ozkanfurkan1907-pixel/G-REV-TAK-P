@@ -24,6 +24,10 @@
 
 .v4-menu{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.v4-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.v4-workspace{background:var(--brand-soft);color:var(--brand);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:650;overflow-wrap:anywhere}.v4-member{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.v4-member>div{min-width:0}.v4-member code{font-size:10px;word-break:break-all}.v4-list{display:grid;gap:8px}.v4-file{padding:10px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.v4-file-name{min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:650}.v4-checklabel{display:flex;align-items:center;gap:8px;padding:10px;background:var(--sub);border-radius:10px}.v4-checklabel input{width:18px;height:18px;min-height:0;accent-color:#4859c8;flex:none}.v4-review{margin-top:8px;padding:8px;background:var(--warn-bg);color:var(--warn);border-radius:9px;font-size:12px}.v4-review .btn{margin-top:6px;margin-right:4px}.v4-expenses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}.v4-month-select{width:auto;max-width:100%}.v4-lock{max-width:480px;margin:20px auto}.v4-lock h2{margin:0 0 10px}.v4-lock .stack{margin:14px 0}.v4-muted-tip{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.v4-authuid{font-family:monospace;word-break:break-all;font-size:11px;color:var(--muted)}.v4-row-actions{display:flex;gap:6px;flex-wrap:wrap}.v4-mini-title{margin:16px 0 8px;font-size:13px;font-weight:700}
 @media(max-width:720px){.v4-expenses{grid-template-columns:1fr}.v4-menu .btn{flex:1;font-size:12px}.v4-file{flex-wrap:wrap}}
+
+.v5-chat-panel{max-width:900px;padding:0;overflow:hidden}.v5-chat-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:16px 20px}.v5-chat-feed{min-height:240px;max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--sub)}.v5-message{display:flex}.v5-message.own{justify-content:flex-end}.v5-bubble{max-width:min(88%,560px);min-width:160px;border-radius:14px 14px 14px 4px;background:var(--surface);border:1px solid var(--line);padding:12px}.own .v5-bubble{border-radius:14px 14px 4px 14px;background:var(--brand-soft)}.v5-message-author{font-weight:750;font-size:12px;color:var(--brand);margin-bottom:4px}.v5-message-text{white-space:pre-wrap;overflow-wrap:anywhere}.v5-chat-meta{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:5px}.v5-chat-meta .btn{padding:3px 7px;min-height:26px;font-size:10px}.v5-compose{display:grid;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}.v5-compose textarea{width:100%;resize:vertical}.v5-compose .row-wrap{justify-content:space-between}.v5-chat-panel>p{padding:0 20px 10px}.v5-chat-empty{margin:auto;text-align:center}.v5-progress{height:10px;border-radius:999px;background:var(--sub);overflow:hidden;border:1px solid var(--line)}.v5-progress span{height:100%;display:block}.v5-list{display:grid;gap:8px}.sidebar .nav{overflow-y:auto;min-height:0}.v5-message .btn{overflow-wrap:anywhere}
+@media(max-width:720px){.v5-chat-feed{padding:12px;max-height:48vh}.v5-compose{padding:12px}.v5-chat-top{padding:12px}.v5-bubble{max-width:90%;min-width:130px}.footer-nav button{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -31,7 +35,7 @@
 <aside class="sidebar">
   <div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAETklEQVR4nO3csXHbQBCF4ZXHZagABU4UuQaHSt2IalAjbsE1OFKighxwhsORQBDEu8O+vfu/zFZgzOLH+sgR+fD49BLAXt+yLwC1ERAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBATJ9+wL2OPH82v2JXTx8f6WfQl3e6jyReOjRnNNlZgKBDRbOpf8M7IOaOZ0Ljln5HuIpp4z51E4biDneeUyXEV2G4h6VhgOxysgwwG5cRuRUUBuo7FlNSiXgKyG4s9nXC4BoSiLgHyep0JMhpYfkMkgKnIYXX5AKC05IIdnqLT0AbKBIMkMKP3pGUPuGNlAkBAQJAQESVpAHIAaShwmGwgSAoKEgCAhIEgICBICgoSAICEgSEp+ucIY/v75efnHX7//ZV2Jgg2U41M9i39TAgEluNZKxYYI6GjrlZRriIAOVa6PmwjoOOPVEwQEEQEdZMj1EwR0jO31lHs3iIC6G7ieIKDexq4nCKir4esJAupn1FPzJwTUxV311F0/QUDpStcTBNTDDEefMwJqbKp6goDamq2eIKCGJqwnCKiVOesJAmpikrd8FhGQap63fBYR0HHGqyeqf6wn/ZMx0x59zgpvoMVPxhx5HKGeqBvQys07piHqOSkZ0M2b17sh6jkrGdAW/RqinkvDBhR9Gpr5LZ9FIwcUqfd7hvUTwwcUTRviP6+vSgZ07+1p0hD1LCoZ0A5iQ9RzTdWAdtyn3Q1Rz4qqAcVRDVHPusIBRf+GeNF+U+2AomdDk/+exkblA4pjz0OtLmAYIwQUHRri6LPRIAFF04aoZ7txAopGDVHPXYYKKOSGqOdeowUUQkPUs8OAAYXB67J5jBlQ9FwSrJ9LwwYUfe409XwyckDR+n5Tz1eDBxTt7jr1LBo/oGhx76nnmikCCq0A6lkxS0CxtwPqWTdRQEENHcwVUNzZEMHdNF1AsTkL6tlixoBiNY7Tj6hno0kDiiuhUM+9an/BlIhcdPNuIDRBQJAQECQEBAkBQUJAkKQF9PH+lvVPjydxmGwgSAgIEgKCJDMgjkFN5I6RDQRJckAsIVH6ANlAkOQHlP4M1eUwuvyAwmMQ5ZgMzSIg1OUSkMnzVIXPuFwCCqehmLMalFFAYTYaT24j8goo/AZkxXA4D49PL9nXsOzH82v2JRgxTOfEbgOd2Y7seM6j8N1AZzOvIud0TgoEdDJbRv7pnJQJ6NKoMVWJ5lLJgODD9xCNEggIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKC5D+0yC5UX/vdTgAAAABJRU5ErkJggg==" alt=""><div>Ortak Görevler<small>Görev yönetimi</small></div></div>
   <nav class="nav" aria-label="Ana menü" id="desktopNav"></nav>
-  <div class="sidebar-foot"><div class="roomside"><span>Çalışma alanı</span><strong id="sideRoom">—</strong><span id="sideUser">—</span></div><span>Ortak Görevler · V4.1</span></div>
+  <div class="sidebar-foot"><div class="roomside"><span>Çalışma alanı</span><strong id="sideRoom">—</strong><span id="sideUser">—</span></div><span>Ortak Görevler · V5.0</span></div>
 </aside>
 <div class="main">
 <header class="topbar">
@@ -47,7 +51,7 @@
 <form id="taskForm" class="dialog-inner">
   <div class="dialog-head"><h2 id="taskDialogTitle">Yeni görev</h2><button class="btn iconbtn" type="button" data-close="taskDialog" aria-label="Kapat">×</button></div>
   <div class="form-grid">
-    <div class="field full"><label for="taskText">Görev başlığı *</label><input id="taskText" required maxlength="200" placeholder="Ne yapılacak?"></div>
+    <div class="field full"><label for="taskText">Görev başlığı *</label><input id="taskText" required maxlength="200" placeholder="Ne yapılacak?"><button type="button" class="btn small" data-action="v5VoiceTask">Mikrofon · Sesle yaz</button></div>
     <div class="field"><label for="taskCategory">Kategori</label><select id="taskCategory"></select></div>
     <div class="field"><label for="taskPriority">Öncelik</label><select id="taskPriority"><option>Düşük</option><option selected>Normal</option><option>Yüksek</option><option>Acil</option></select></div>
     <div class="field"><label for="taskAssignee">Sorumlu kişi</label><input id="taskAssignee" list="memberOptions" maxlength="80" placeholder="Atanmamış"><datalist id="memberOptions"></datalist><div class="row-wrap" id="memberChips"></div></div>
@@ -55,7 +59,7 @@
     <div class="field"><label for="taskDate">Son tarih</label><input id="taskDate" type="date"></div>
     <div class="field"><label for="taskTime">Son saat (isteğe bağlı)</label><input id="taskTime" type="time"></div>
     <div class="field"><label for="taskRepeat">Tekrar</label><select id="taskRepeat"><option value="none">Tek seferlik</option><option value="daily">Her gün</option><option value="weekly">Her hafta</option><option value="monthly">Her ay</option><option value="weekdays">Hafta içi</option><option value="days">Seçilen günlerde</option><option value="interval">Özel aralık</option></select></div>
-    <div class="field"><label for="taskReminder">Uygulama içi hatırlatma</label><select id="taskReminder"><option value="none">Kapalı</option><option value="0">Son saatinde (saat yoksa 09:00)</option><option value="15">15 dakika önce</option><option value="60">1 saat önce</option><option value="1440">1 gün önce</option></select></div>
+    <div class="field"><label for="taskReminder">Uygulama içi hatırlatma</label><select id="taskReminder"><option value="none">Kapalı</option><option value="0">Son saatinde (saat yoksa 09:00)</option><option value="5">5 dakika önce</option><option value="15">15 dakika önce</option><option value="30">30 dakika önce</option><option value="60">1 saat önce</option><option value="1440">1 gün önce</option></select></div>
     <div class="field full" id="repeatDaysWrap" hidden><label>Tekrarlanacak günler</label><div class="v3-weekdays" id="repeatDays"></div></div>
     <div class="field full" id="repeatIntervalWrap" hidden><label for="repeatInterval">Kaç günde bir?</label><input id="repeatInterval" type="number" min="1" max="365" value="2"></div>
     <div class="field full"><label class="v4-checklabel"><input id="requiresApproval" type="checkbox"> Tamamlamak için görev onayı iste</label><div id="approvalDetail" class="v4-muted-tip"></div></div>
@@ -105,7 +109,7 @@ const uid=()=>globalThis.crypto?.randomUUID?.().replaceAll('-','')||'t'+Date.now
 const fixedId=(s)=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
 const configured=!!firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('BURAYA_');
 const defaults=['Ev İşleri','Mutfak','Market','Fatura','Diğer'];
-const navItems=[['home','⌂','Ana sayfa','Genel bakış'],['tasks','☷','Görevler','Görevler'],['calendar','▦','Takvim','Takvim'],['shared','▤','Ortak alan','Ortak alan'],['activity','◷','Hareketler','Hareketler'],['reports','▥','Raporlar','Raporlar'],['settings','⚙','Ayarlar','Ayarlar']];
+const navItems=[['home','⌂','Ana sayfa','Genel bakış'],['tasks','☷','Görevler','Görevler'],['calendar','▦','Takvim','Takvim'],['shared','▤','Ortak alan','Ortak alan'],['chat','◉','Sohbet','Sohbet'],['finance','▧','Bütçe','Bütçe ve borçlar'],['activity','◷','Hareketler','Hareketler'],['reports','▥','Raporlar','Raporlar'],['settings','⚙','Ayarlar','Ayarlar']];
 const repeatLabels={none:'',daily:'Günlük',weekly:'Haftalık',monthly:'Aylık',weekdays:'Hafta içi',days:'Seçili günler',interval:'Özel aralık'};
 const statusLabels={pending:'Bekliyor',doing:'Devam ediyor',done:'Tamamlandı'};
 const validStatus=v=>['pending','doing','done'].includes(v);
@@ -151,7 +155,7 @@ function overlay(base,r){return applyOps(base,queue(r).flatMap(x=>x.ops||[]))}
 function toast(msg,undo=null){clearTimeout(toastTimer);undoAction=undo;$('toastText').textContent=msg;$('undoBtn').hidden=!undo;$('toast').hidden=false;toastTimer=setTimeout(hideToast,undo?9000:4500)}
 function hideToast(){clearTimeout(toastTimer);$('toast').hidden=true;undoAction=null}
 function setStatus(){
- const pending=queue(room).length+sharedQueue(room).length;let label='Hazırlanıyor',type='warn';
+ const pending=queue(room).length+sharedQueue(room).length+v5Queue(room).length;let label='Hazırlanıyor',type='warn';
  if(!ready){label=V4_CONFIG.secureMode&&!authUser?'Oturum kapalı':'Oda kilitli';type='error'}
  else if(!cloudEnabled()){label='Kişisel · Yerel';type='warn'}
  else if(syncError){label='Bağlantı hatası';type='error'}
@@ -175,8 +179,8 @@ async function checkPin(hash,r,entered){
  if(await getHash(answer.trim())!==hash)return false;
  sessionStorage.setItem(sessionKey(r),hash);return true;
 }
-function stopListening(){stopShared();if(unsubscribe){unsubscribe();unsubscribe=null}connected=false;authorized=false;knownIds=null}
-function setTasks(next){tasks=next;syncNativeReminders(); if(!write(taskKey(room),tasks))toast('Cihaz depolama alanına kayıt yapılamadı. Yedek almanız önerilir.');renderPage();setStatus()}
+function stopListening(){stopV5();stopShared();if(unsubscribe){unsubscribe();unsubscribe=null}connected=false;authorized=false;knownIds=null}
+function setTasks(next){tasks=next;syncNativeReminders();syncWidget(); if(!write(taskKey(room),tasks))toast('Cihaz depolama alanına kayıt yapılamadı. Yedek almanız önerilir.');renderPage();setStatus()}
 function roomRef(r){return db.collection('odalar').doc(keyRoom(r))}
 async function enterRoom(r,entered=null){
  const my=++epoch;stopListening();syncError='';roomRole='';room=r;roomPin=V4_CONFIG.secureMode?'':raw(pinKey(r));ready=false;tasks=[];remoteBase=[];sharedRows=[];sharedBase=[];sharedError='';closeShared();hideToast();closeTask();renderPage();setStatus();
@@ -184,7 +188,7 @@ async function enterRoom(r,entered=null){
   if(V4_CONFIG.secureMode){if(!authUser){renderPage();return false}try{const role=await verifyRoomRole(r);if(my!==epoch)return false;roomRole=role}catch(err){if(my===epoch){syncError=err.message;renderPage();setStatus()}return false}}
   if(!V4_CONFIG.secureMode&&roomPin&&!await checkPin(roomPin,r,entered)){if(my===epoch){syncError='PIN doğrulanamadı.';setStatus();renderPage()}return false}
   if(my!==epoch)return false;
-  backupLegacy(r);migrateQueue(r);remoteBase=cached(r);ready=true;loadShared(r);setTasks(overlay(remoteBase,r));setRaw('ortak_gorev_oda',r);rememberWorkspace(r);
+  backupLegacy(r);migrateQueue(r);remoteBase=cached(r);ready=true;loadShared(r);loadV5(r);setTasks(overlay(remoteBase,r));setRaw('ortak_gorev_oda',r);rememberWorkspace(r);v5HandleReady();
   if(cloudEnabled()&&navigator.onLine)connectCloud(entered);return true
  }catch(e){if(my===epoch){syncError=String(e.message||e);renderPage();setStatus()}return false}
 }
@@ -219,7 +223,7 @@ async function connectCloud(entered=null){
     if(knownIds){const urgent=next.find(t=>!knownIds.has(t.id)&&!t.done&&t.priority==='Acil');if(urgent){$('urgentText').textContent='Yeni acil görev: '+urgent.text;$('urgentBanner').hidden=false}}
     knownIds=new Set(next.map(t=>t.id));remoteBase=next;connected=!snap.metadata?.fromCache;syncError='';setTasks(overlay(remoteBase,r));if(connected)flushQueue();
   },err=>{if(epoch===my){if(V4_CONFIG.secureMode&&String(err.code||'').includes('permission-denied')){lockSecure('Bu çalışma alanındaki üyelik yetkiniz yok.');return}connected=false;syncError=err.message||'Firebase bağlantı hatası';setStatus();renderPage()}});
-  subscribeShared(r,my);flushQueue();flushShared();
+  subscribeShared(r,my);subscribeV5(r,my);flushQueue();flushShared();flushV5();
  }catch(e){if(epoch===my){syncError=e.message||'Firebase bağlantı hatası';connected=false;authorized=false;setStatus();renderPage()}}
  finally{if(connectingEpoch===my)connectingEpoch=-1}
 }
@@ -250,7 +254,7 @@ function commitOps(ops,msg){
  if(!write(taskKey(room),next)){
   if(!cloudEnabled()){toast('Görev kaydedilemedi: cihaz depolama alanı dolu.');return false}
  }
- tasks=next;if(!cloudEnabled())remoteBase=next;syncNativeReminders();logTaskOps(ops,previous,next);renderPage();setStatus();if(msg)toast(msg);if(cloudEnabled())flushQueue();return true
+ tasks=next;if(!cloudEnabled())remoteBase=next;syncNativeReminders();syncWidget();logTaskOps(ops,previous,next);renderPage();setStatus();if(msg)toast(msg);if(cloudEnabled())flushQueue();return true
 }
 function nextDue(due,repeat,days=[],interval=2){
  const base=due||today();if(repeat==='daily')return addDays(base,1);if(repeat==='weekly')return addDays(base,7);
@@ -338,15 +342,16 @@ function reportsHtml(){
  const m=metrics(),seven=tasks.filter(t=>t.done&&t.completedAt>=Date.now()-7*864e5).length,complete=[...tasks].filter(t=>t.done).sort((a,b)=>(b.completedAt||0)-(a.completedAt||0));
  return headline('Raporlar','Görevlerin tamamlanma durumunu takip edin.',false)+noticeHtml()+'<div class="metrics">'+metric('Aktif',m.open,m.doing+' devam ediyor','accent','active')+metric('Son 7 gün',seven,'Tamamlanan','good','done')+metric('Acil',m.urgent,'Açık görev','bad','urgent')+metric('Toplam biten',m.done,tasks.length+' toplam görev','good','done')+'</div><div class="settings-grid"><section class="panel"><div class="panel-head"><h3>Son 7 gün</h3></div>'+weekChart()+'</section><section class="panel"><div class="panel-head"><h3>Kişi bazlı tamamlanma</h3></div>'+personChart(true)+'</section><section class="panel"><div class="panel-head"><h3>Kategori dağılımı</h3></div><div class="chart-list">'+allCategories().map(c=>{const list=tasks.filter(t=>t.category===c),n=list.filter(t=>t.done).length;return '<div class="chart-row"><span>'+esc(c)+'</span><strong>'+n+'/'+list.length+'</strong><div class="progress"><div style="width:'+(list.length?n/list.length*100:0)+'%"></div></div></div>'}).join('')+'</div></section><section class="panel"><div class="panel-head"><h3>Tamamlanma geçmişi</h3></div>'+recentItems(complete)+'</section></div>'
 }
-function settingsHtml(){return headline('Ayarlar','Oda, kişiler, kategoriler ve cihaz ayarları.',false)+noticeHtml()+settingsShortcuts()+v4SettingsHtml()+'<div class="settings-grid"><section class="panel"><div class="panel-head"><h3>Çalışma alanı</h3></div><form id="roomForm" class="stack"><div class="field"><label for="roomInput">Oda kodu</label><input id="roomInput" value="'+esc(room)+'" required maxlength="100"></div><div class="field"><label for="userInput">Adınız</label><input id="userInput" value="'+esc(user)+'" maxlength="80" placeholder="Örn. Furkan"></div><div class="field"><label for="membersInput">Hızlı kişi listesi (virgülle ayırın)</label><input id="membersInput" value="'+esc(members.join(', '))+'" maxlength="1000"></div><div class="field"><label for="joinPin">Odaya giriş PIN’i (varsa)</label><input id="joinPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN"></div><button class="btn primary" type="submit">Ayarları kaydet</button></form><p class="muted tiny">Aynı Firebase projesini ve oda kodunu kullanan cihazlar aynı görevleri görür.</p></section><section class="panel"><div class="panel-head"><h3>Oda PIN’i</h3></div><p class="tiny muted">Mevcut durum: '+(roomPin?'PIN tanımlı':'PIN tanımlı değil')+'. PIN yalnızca uygulama içi kontrol sağlar; gerçek yetkilendirme için Firebase Authentication ve güvenlik kuralları gerekir.</p><form id="pinForm" class="stack"><div class="field"><label for="oldPin">Mevcut PIN (varsa)</label><input id="oldPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div><div class="field"><label for="newPin">Yeni PIN (4–6 rakam)</label><input id="newPin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" placeholder="Boş bırakıp kaydederseniz PIN kaldırılır"></div><button class="btn" type="submit">PIN’i güncelle</button></form></section><section class="panel"><div class="panel-head"><h3>Kategoriler</h3></div><div id="categoryList" class="row-wrap">'+allCategories().map(c=>'<span class="tag">'+esc(c)+(!defaults.includes(c)?' <button style="background:none;color:inherit" data-action="removeCategory" data-category="'+esc(c)+'" aria-label="Kategoriyi kaldır">×</button>':'')+'</span>').join('')+'</div><form id="categoryForm" class="row-wrap section-gap"><input id="newCategory" maxlength="50" required placeholder="Yeni kategori" style="flex:1;min-width:120px"><button class="btn primary" type="submit">Ekle</button></form><p class="tiny muted">Kategoriler bu cihazda saklanır. Kullanılan kategoriler mevcut görevlerden otomatik görünür.</p></section><section class="panel"><div class="panel-head"><h3>Görünüm ve kurulum</h3></div><div class="row-wrap"><button class="btn" data-action="theme">Temayı değiştir</button><button class="btn" data-action="install">Uygulamayı yükle</button></div>'+pwaHtml()+'<p class="muted tiny">İlk açılış internetle yapılır. Hazır durumunu gördükten sonra çevrimdışı açılışı deneyin.</p><button class="btn small" data-action="notifications">Tarayıcı bildirimlerine izin ver</button><p class="muted tiny">Hatırlatmalar uygulama açıkken kontrol edilir. Kapalıyken push bildirimi için ayrıca sunucu altyapısı gerekir.</p></section><section class="panel"><div class="panel-head"><h3>Yedekleme</h3></div><div class="row-wrap"><button class="btn primary" data-action="exportJSON">JSON indir</button><button class="btn" data-action="exportCSV">CSV indir</button><button class="btn" data-action="import">JSON içe aktar</button>'+(legacyMissing().length?'<button class="btn" data-action="restoreLegacy">Eski yerel kayıtları getir ('+legacyMissing().length+')</button>':'')+'</div><p class="muted tiny">İçe aktarma eksik kayıtları ekler; aynı kimlikli görevleri değiştirmez. Oda kodu farklıysa onay istenir.</p></section><section class="panel"><div class="panel-head"><h3>Senkronizasyon</h3></div><p class="tiny muted">Bekleyen görev işlemi: '+queue(room).length+' · Ortak alan: '+sharedQueue(room).length+'</p>'+sharedNotice()+'<button class="btn" data-action="retry">Bağlantıyı yenile</button><p class="muted tiny">V4.1 önceki görev biçimi ve oda yolu ile uyumludur. Uzak bağlantı hatasında yerel kayıtlar korunur.</p></section></div>'}
-function renderNav(){const html=navItems.map(([id,icon,label])=>'<button data-action="go" data-page="'+id+'" class="'+(page===id?'active':'')+'" '+(page===id?'aria-current="page"':'')+'><span class="navico" aria-hidden="true">'+icon+'</span>'+label+'</button>').join('');$('desktopNav').innerHTML=html;$('mobileNav').innerHTML=navItems.filter(([id])=>!['activity','reports'].includes(id)).map(([id,icon,label])=>'<button data-action="go" data-page="'+id+'" class="'+(page===id||id==='settings'&&['activity','reports'].includes(page)?'active':'')+'"><span class="navico" aria-hidden="true">'+icon+'</span>'+label+'</button>').join('');$('pageTitle').textContent=navItems.find(n=>n[0]===page)?.[3]||'Görevler'}
+function settingsHtml(){return headline('Ayarlar','Oda, kişiler, kategoriler ve cihaz ayarları.',false)+noticeHtml()+settingsShortcuts()+v4SettingsHtml()+v5SettingsHtml()+'<div class="settings-grid"><section class="panel"><div class="panel-head"><h3>Çalışma alanı</h3></div><form id="roomForm" class="stack"><div class="field"><label for="roomInput">Oda kodu</label><input id="roomInput" value="'+esc(room)+'" required maxlength="100"></div><div class="field"><label for="userInput">Adınız</label><input id="userInput" value="'+esc(user)+'" maxlength="80" placeholder="Örn. Furkan"></div><div class="field"><label for="membersInput">Hızlı kişi listesi (virgülle ayırın)</label><input id="membersInput" value="'+esc(members.join(', '))+'" maxlength="1000"></div><div class="field"><label for="joinPin">Odaya giriş PIN’i (varsa)</label><input id="joinPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN"></div><button class="btn primary" type="submit">Ayarları kaydet</button></form><p class="muted tiny">Aynı Firebase projesini ve oda kodunu kullanan cihazlar aynı görevleri görür.</p></section><section class="panel"><div class="panel-head"><h3>Oda PIN’i</h3></div><p class="tiny muted">Mevcut durum: '+(roomPin?'PIN tanımlı':'PIN tanımlı değil')+'. PIN yalnızca uygulama içi kontrol sağlar; gerçek yetkilendirme için Firebase Authentication ve güvenlik kuralları gerekir.</p><form id="pinForm" class="stack"><div class="field"><label for="oldPin">Mevcut PIN (varsa)</label><input id="oldPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div><div class="field"><label for="newPin">Yeni PIN (4–6 rakam)</label><input id="newPin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" placeholder="Boş bırakıp kaydederseniz PIN kaldırılır"></div><button class="btn" type="submit">PIN’i güncelle</button></form></section><section class="panel"><div class="panel-head"><h3>Kategoriler</h3></div><div id="categoryList" class="row-wrap">'+allCategories().map(c=>'<span class="tag">'+esc(c)+(!defaults.includes(c)?' <button style="background:none;color:inherit" data-action="removeCategory" data-category="'+esc(c)+'" aria-label="Kategoriyi kaldır">×</button>':'')+'</span>').join('')+'</div><form id="categoryForm" class="row-wrap section-gap"><input id="newCategory" maxlength="50" required placeholder="Yeni kategori" style="flex:1;min-width:120px"><button class="btn primary" type="submit">Ekle</button></form><p class="tiny muted">Kategoriler bu cihazda saklanır. Kullanılan kategoriler mevcut görevlerden otomatik görünür.</p></section><section class="panel"><div class="panel-head"><h3>Görünüm ve kurulum</h3></div><div class="row-wrap"><button class="btn" data-action="theme">Temayı değiştir</button><button class="btn" data-action="install">Uygulamayı yükle</button></div>'+pwaHtml()+'<p class="muted tiny">İlk açılış internetle yapılır. Hazır durumunu gördükten sonra çevrimdışı açılışı deneyin.</p><button class="btn small" data-action="notifications">Tarayıcı bildirimlerine izin ver</button><p class="muted tiny">Hatırlatmalar uygulama açıkken kontrol edilir. Kapalıyken push bildirimi için ayrıca sunucu altyapısı gerekir.</p></section><section class="panel"><div class="panel-head"><h3>Yedekleme</h3></div><div class="row-wrap"><button class="btn primary" data-action="exportJSON">JSON indir</button><button class="btn" data-action="exportCSV">CSV indir</button><button class="btn" data-action="import">JSON içe aktar</button>'+(legacyMissing().length?'<button class="btn" data-action="restoreLegacy">Eski yerel kayıtları getir ('+legacyMissing().length+')</button>':'')+'</div><p class="muted tiny">İçe aktarma eksik kayıtları ekler; aynı kimlikli görevleri değiştirmez. Oda kodu farklıysa onay istenir.</p></section><section class="panel"><div class="panel-head"><h3>Senkronizasyon</h3></div><p class="tiny muted">Bekleyen görev işlemi: '+queue(room).length+' · Ortak alan: '+sharedQueue(room).length+'</p>'+sharedNotice()+'<button class="btn" data-action="retry">Bağlantıyı yenile</button><p class="muted tiny">V5.0 önceki görev biçimi ve oda yolu ile uyumludur. Uzak bağlantı hatasında yerel kayıtlar korunur.</p></section></div>'}
+function renderNav(){const html=navItems.map(([id,icon,label])=>'<button data-action="go" data-page="'+id+'" class="'+(page===id?'active':'')+'" '+(page===id?'aria-current="page"':'')+'><span class="navico" aria-hidden="true">'+icon+'</span>'+label+'</button>').join('');$('desktopNav').innerHTML=html;$('mobileNav').innerHTML=navItems.filter(([id])=>!['calendar','finance','activity','reports'].includes(id)).map(([id,icon,label])=>'<button data-action="go" data-page="'+id+'" class="'+(page===id||id==='settings'&&['calendar','finance','activity','reports'].includes(page)?'active':'')+'"><span class="navico" aria-hidden="true">'+icon+'</span>'+label+'</button>').join('');$('pageTitle').textContent=navItems.find(n=>n[0]===page)?.[3]||'Görevler'}
 function renderPage(){
  renderNav();if(!ready){if(V4_CONFIG.secureMode){$('page').innerHTML=secureLockHtml();return}$('page').innerHTML='<section class="panel lockscreen"><h2>Oda kilitli</h2><p class="muted">'+esc(room)+' odasına erişmek için PIN doğrulayın.</p><button class="btn primary" data-action="unlock">Tekrar dene</button> <button class="btn" data-action="changeRoom">Oda değiştir</button></section>';return}
- const active=document.activeElement,oldSearch=active?.id==='searchInput'?{a:active.selectionStart,b:active.selectionEnd}:null;
+ const active=document.activeElement,chatFocus=active?.id==='v5ChatInput'?{a:active.selectionStart,b:active.selectionEnd}:null,oldSearch=active?.id==='searchInput'?{a:active.selectionStart,b:active.selectionEnd}:null;
  // Do not replace forms while remote updates arrive; navigate away to refresh settings.
  if(page==='settings'&&active&&active.closest?.('#page')&&active.matches('input,textarea,select')&&$('roomForm')){setStatus();return}
- $('page').innerHTML=page==='home'?homeHtml():page==='tasks'?tasksHtml():page==='calendar'?calendarHtml():page==='reports'?reportsHtml():page==='shared'?sharedHtml():page==='activity'?activityHtml():settingsHtml();
+ $('page').innerHTML=page==='home'?homeHtml():page==='tasks'?tasksHtml():page==='calendar'?calendarHtml():page==='reports'?reportsHtml():page==='shared'?sharedHtml():page==='activity'?activityHtml():page==='chat'?chatHtml():page==='finance'?financeHtml():settingsHtml();
  if(page==='settings'&&V4_CONFIG.secureMode){$('pinForm')?.closest('section')?.setAttribute('hidden','');$('joinPin')?.closest('.field')?.setAttribute('hidden','')}
+ if(page==='chat'&&$('chatFeed')){$('chatFeed').scrollTop=$('chatFeed').scrollHeight;if(chatFocus){$('v5ChatInput').focus();try{$('v5ChatInput').setSelectionRange(chatFocus.a,chatFocus.b)}catch{}}markChatRead()}
  if(page==='tasks'){updateFiltered();if(oldSearch){$('searchInput').focus();try{$('searchInput').setSelectionRange(oldSearch.a,oldSearch.b)}catch{}}}
 }
 function navigate(p){if(!navItems.some(n=>n[0]===p))return;page=p;if(document.activeElement?.blur)document.activeElement.blur();renderPage();window.scrollTo({top:0})}
@@ -383,6 +388,18 @@ document.addEventListener('click',async e=>{
  const a=b.dataset.action;if(!a)return;
  switch(a){
  case 'go':navigate(b.dataset.page);break;
+ case 'v5Retry':retryV5();break;
+ case 'v5ChatTask':chatToTask(b.dataset.id);break;
+ case 'v5ChatDelete':deleteChat(b.dataset.id);break;
+ case 'v5ChatFile':$('v5ChatFileInput').click();break;
+ case 'v5ChatDownload':downloadChatFile(b.dataset.id);break;
+ case 'v5DebtToggle':debtAction(b.dataset.id,'toggle');break;
+ case 'v5DebtDelete':debtAction(b.dataset.id,'delete');break;
+ case 'v5DebtEdit':debtAction(b.dataset.id,'edit');break;
+ case 'v5DebtCancel':debtEditing='';renderPage();break;
+ case 'v5TestVoice':v5ForegroundAlert('Ortak Görevler sesli hatırlatma testi.',true);break;
+ case 'v5VoiceTask':voiceTask();break;
+ case 'v5ExpenseOpen':sharedTab='expense';navigate('shared');break;
  case 'v4Review':reviewTask(b.dataset.id,b.dataset.result);break;
  case 'v4Workspace':switchWorkspace(b.dataset.room);break;
  case 'v4Personal':enterPersonal();break;
@@ -444,7 +461,7 @@ document.addEventListener('submit',async e=>{
  if(e.target.id==='roomForm'){
   e.preventDefault();const r=$('roomInput').value.trim(),name=$('userInput').value.trim(),people=$('membersInput').value.split(',').map(x=>x.trim()).filter(Boolean),pin=$('joinPin').value.trim();
   if(!validRoom(r)){toast('Oda kodu boş olamaz ve / içeremez.');return}
-  user=name;members=[...new Set(people.length?people:['Ortak'])];setRaw('ortak_gorev_isim',user);write('ortak_gorev_kisiler',members);document.activeElement?.blur();
+  user=name;if(authUser&&name){setRaw('og_v5_name_'+actorUid(),name);if(navigator.onLine&&authUser.updateProfile)authUser.updateProfile({displayName:name}).catch(()=>{})}members=[...new Set(people.length?people:['Ortak'])];setRaw('ortak_gorev_isim',user);write('ortak_gorev_kisiler',members);document.activeElement?.blur();
   if(keyRoom(r)!==keyRoom(room)||!ready){await enterRoom(r,pin||null)}else{room=r;setRaw('ortak_gorev_oda',r);setStatus();renderPage();if(!authorized)connectCloud(pin||null)}
   if(ready)toast('Oda ve kullanıcı ayarları kaydedildi.');
  }
@@ -468,7 +485,7 @@ document.addEventListener('submit',async e=>{
 });
 function exportTasks(type){
  const stamp=today();let data,mime,ext;
- if(type==='json'){data=JSON.stringify({version:4,room,exportedAt:new Date().toISOString(),tasks,categories,shared:sharedRows},null,2);mime='application/json';ext='json'}
+ if(type==='json'){data=JSON.stringify({version:5,room,exportedAt:new Date().toISOString(),tasks,categories,shared:sharedRows,v5:{chat:v5Data.chat,plan:v5Data.plan}},null,2);mime='application/json';ext='json'}
  else{
  const headers=['id','text','category','priority','status','dueDate','dueTime','repeat','assignee','addedBy','done','completedBy','createdAt','completedAt','note','subtasks'];
  const csv=v=>{let x=typeof v==='object'&&v!==null?JSON.stringify(v):String(v??'');if(/^[\s]*[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
@@ -492,7 +509,7 @@ $('importFile').addEventListener('change',async e=>{
   if(epoch!==my)return;if(!ops.length||commitOps(ops,ops.length+' görev içe aktarıldı.')){if(Array.isArray(data.categories)){categories=[...new Set([...categories,...data.categories.filter(x=>typeof x==='string'&&x.length<=50)])];write('og_v2_categories',categories)}if(Array.isArray(data.shared))importShared(data.shared)}
  }catch(err){toast('İçe aktarma başarısız: '+err.message)}
 });
-function retry(){sharedError='';if(!ready){if(V4_CONFIG.secureMode&&!authUser)startV4();else enterRoom(room);return}if(!cloudEnabled()){toast('Kişisel kayıtlar bu cihazda saklanıyor.');return}if(!navigator.onLine){toast('İnternet bağlantısı yok.');return}syncError='';if(authorized){flushQueue();flushShared();if(!connected||!sharedConnected)connectCloud()}else connectCloud();setStatus()}
+function retry(){sharedError='';if(!ready){if(V4_CONFIG.secureMode&&!authUser)startV4();else enterRoom(room);return}if(!cloudEnabled()){toast('Kişisel kayıtlar bu cihazda saklanıyor.');return}if(!navigator.onLine){toast('İnternet bağlantısı yok.');return}syncError='';if(authorized){flushQueue();flushShared();flushV5();if(!connected||!sharedConnected)connectCloud()}else connectCloud();setStatus()}
 function toggleTheme(){const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;setRaw('og_v2_theme',next);$('themeBtn').textContent=next==='dark'?'☀':'◐'}
 const initialTheme=raw('og_v2_theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=initialTheme;$('themeBtn').textContent=initialTheme==='dark'?'☀':'◐';
 $('themeBtn').onclick=toggleTheme;$('syncBtn').onclick=retry;$('urgentClose').onclick=()=>{$('urgentBanner').hidden=true};
@@ -506,7 +523,8 @@ function checkReminders(){
  if(due){const at=new Date(due.dueDate+'T'+(due.dueTime||'09:00')+':00').getTime()-Number(due.reminder)*60000,k=keyRoom(room)+'|'+due.id+'|'+at;notified[k]=now;
   for(const key of Object.keys(notified))if(now-notified[key]>30*864e5)delete notified[key];write('og_v2_notified',notified);
   $('urgentText').textContent='Hatırlatma: '+due.text+' · '+dateFmt(due.dueDate)+(due.dueTime?' '+due.dueTime:'');$('urgentBanner').hidden=false;
-  if(window.OrtakNative){/* Native alarms deliver system notifications; this check updates the in-app banner. */}else if(!(V4_CONFIG.secureMode&&V4_CONFIG.pushEnabled&&Array.isArray(read(pushRoomsKey(),[]))&&read(pushRoomsKey(),[]).includes(room))&&'Notification' in window&&Notification.permission==='granted'){navigator.serviceWorker?.ready.then(reg=>reg.showNotification('Görev hatırlatması',{body:due.text,icon:'./icon-192.png',tag:due.id})).catch(()=>{})}
+  if(!window.OrtakNative)v5ForegroundAlert('Görev hatırlatmanız: '+due.text);
+  if(window.OrtakNative){/* Native alarms deliver system notifications; this check updates the in-app banner. */}else if(!(V4_CONFIG.secureMode&&V4_CONFIG.pushEnabled&&Array.isArray(read(pushRoomsKey(),[]))&&read(pushRoomsKey(),[]).includes(room))&&'Notification' in window&&Notification.permission==='granted'){navigator.serviceWorker?.ready.then(reg=>reg.showNotification('Görev hatırlatması',{body:due.text,icon:'./icon-192.png',tag:due.id,silent:isQuiet()})).catch(()=>{})}
  }
 }
 window.addEventListener('online',()=>{syncError='';setStatus();if(ready){if(db&&authorized){flushQueue();flushShared();if(!connected||!sharedConnected)connectCloud()}else connectCloud()}renderPage()});
@@ -531,7 +549,7 @@ function applyShared(base,ops){const m=new Map(base.map(x=>[x.id,x]));for(const 
 function sharedOverlay(base,r){return applyShared(base,sharedQueue(r).flatMap(g=>g.ops||[]))}
 function loadShared(r){sharedBase=sharedCache(r);sharedRows=sharedOverlay(sharedBase,r)}
 function stopShared(){if(sharedUnsub){sharedUnsub();sharedUnsub=null}sharedConnected=false}
-function refreshShared(){write(sharedKey(room),sharedRows);setStatus();if(ready){if($('taskDialog').open&&editId)renderComments();renderPage()}}
+function refreshShared(){write(sharedKey(room),sharedRows);syncWidget();setStatus();if(ready){if($('taskDialog').open&&editId)renderComments();renderPage()}}
 function subscribeShared(r,my){
  stopShared();sharedError='';
  const ref=roomRef(r).collection(SHARED_COLLECTION);
@@ -589,9 +607,9 @@ const trMoney=v=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',
 function homeShortcuts(){
  const shop=sharedRows.filter(x=>x.kind==='shopping'&&!x.shoppingArchived&&!x.done).length;
  const n=tasks.filter(t=>!t.done&&(dateDue(t)==='overdue'||dateDue(t)==='today'||t.priority==='Acil')).length;
- return '<div class="v3-shortcuts"><button class="btn" data-action="go" data-page="shared">▤ Ortak alan · '+shop+' ürün</button><button class="btn" data-action="go" data-page="activity">◷ Bildirimler · '+n+'</button><button class="btn" data-action="go" data-page="reports">▥ Raporlar</button></div>'
+ return '<div class="v3-shortcuts"><button class="btn" data-action="go" data-page="chat">Sohbet'+(unreadChat()?' · '+unreadChat():'')+'</button><button class="btn" data-action="go" data-page="finance">Bütçe</button><button class="btn" data-action="go" data-page="calendar">Takvim</button><button class="btn" data-action="go" data-page="shared">▤ Ortak alan · '+shop+' ürün</button><button class="btn" data-action="go" data-page="activity">◷ Bildirimler · '+n+'</button><button class="btn" data-action="go" data-page="reports">▥ Raporlar</button></div>'
 }
-function settingsShortcuts(){return '<div class="v3-shortcuts"><button class="btn" data-action="go" data-page="reports">Raporlar</button><button class="btn" data-action="go" data-page="activity">Hareketler ve bildirimler</button></div>'}
+function settingsShortcuts(){return '<div class="v3-shortcuts"><button class="btn" data-action="go" data-page="finance">Bütçe ve borçlar</button><button class="btn" data-action="go" data-page="calendar">Takvim</button><button class="btn" data-action="go" data-page="chat">Sohbet</button><button class="btn" data-action="go" data-page="reports">Raporlar</button><button class="btn" data-action="go" data-page="activity">Hareketler ve bildirimler</button></div>'}
 function hasPurchase(t){return t.kind==='shopping'&&t.done&&!!t.date}
 function expenseRows(rows=sharedRows){
  return rows.filter(x=>x.kind==='expense'||(hasPurchase(x)&&x.amount>0)).map(x=>x.kind==='shopping'?{...x,kind:'expense',purchaseSource:true}:x)
@@ -711,7 +729,7 @@ function checkPwaController(){
  if(!controller){setPwa('','Hazırlanıyor. Kurulumdan sonra uygulamayı yeniden açın.');return}
  if(typeof MessageChannel==='undefined'){setPwa('','Önbellek durumu doğrulanamadı.');return}
  let channel=new MessageChannel(),timer=setTimeout(()=>{if(probe===pwaProbe)setPwa('bad','Çevrimdışı önbellek yanıt vermedi. Dosyaları güncelleyin ve tekrar açın.')},5000);
- channel.port1.onmessage=e=>{clearTimeout(timer);if(probe!==pwaProbe){channel.port1.close();return}const m=e.data;if(m?.type==='OG_CACHE_STATUS'&&m.core&&m.version==='4.1.0'){setPwa(m.missing?.length?'':'good',m.missing?.length?'Çevrimdışı açılış hazır; eksik PWA dosyaları: '+m.missing.join(', '):'Çevrimdışı açılış hazır · V4.1')}else setPwa('bad','Eski veya eksik çevrimdışı kurulum. İnternet açıkken siteyi yeniden açın.');channel.port1.close()};
+ channel.port1.onmessage=e=>{clearTimeout(timer);if(probe!==pwaProbe){channel.port1.close();return}const m=e.data;if(m?.type==='OG_CACHE_STATUS'&&m.core&&m.version==='5.0.0'){setPwa(m.missing?.length?'':'good',m.missing?.length?'Çevrimdışı açılış hazır; eksik PWA dosyaları: '+m.missing.join(', '):'Çevrimdışı açılış hazır · V5.0')}else setPwa('bad','Eski veya eksik çevrimdışı kurulum. İnternet açıkken siteyi yeniden açın.');channel.port1.close()};
  controller.postMessage({type:'OG_CACHE_STATUS'},[channel.port2])
 }
 async function initPwa(){
@@ -765,7 +783,7 @@ function reviewTask(id,result){
  const ops=statusOps(t,result==='approved'?'done':'pending',patch,true);commitOps(ops,result==='approved'?'Görev onaylandı.':'Görev düzeltmeye gönderildi.')
 }
 function reminderAt(t){
- if(!t||t.done||t.approvalState==='waiting'||!t.dueDate||!['0','15','60','1440'].includes(String(t.reminder)))return null;
+ if(!t||t.done||t.approvalState==='waiting'||!t.dueDate||!['0','5','15','30','60','1440'].includes(String(t.reminder)))return null;
  const n=new Date(t.dueDate+'T'+(t.dueTime||'09:00')+':00').getTime()-Number(t.reminder)*60000;
  return Number.isFinite(n)?n:null
 }
@@ -782,7 +800,7 @@ function prepareTaskOps(ops,before){
 function syncNativeReminders(){
  if(!ready||!window.OrtakNative?.syncReminders)return;
  try{
-  const now=Date.now(),list=tasks.map(t=>({id:t.id,text:t.text,at:reminderAt(t)})).filter(x=>x.at&&x.at>now&&x.at<now+180*864e5).sort((a,b)=>a.at-b.at).slice(0,120);
+  const now=Date.now(),list=tasks.map(t=>({id:t.id,text:t.text,at:reminderAt(t),urgent:t.priority==='Acil'})).filter(x=>x.at&&x.at>now&&x.at<now+180*864e5).sort((a,b)=>a.at-b.at).slice(0,120);
   window.OrtakNative.syncReminders(localScope(room),JSON.stringify(list));
  }catch(e){console.warn('Android hatırlatmaları eşitlenemedi',e)}
 }
@@ -809,7 +827,7 @@ async function verifyRoomRole(r,forceOnline=false){
 }
 function lockSecure(msg){
  if(V4_CONFIG.secureMode&&window.OrtakNative?.clearReminders)window.OrtakNative.clearReminders();
- ++epoch;stopListening();roomRole='';ready=false;tasks=[];sharedRows=[];remoteBase=[];sharedBase=[];memberRows=[];memberRowsRoom='';closeTask();closeShared();syncError=msg||'Üyelik doğrulanamadı.';renderPage();setStatus()
+ ++epoch;stopListening();roomRole='';ready=false;syncWidget();tasks=[];sharedRows=[];remoteBase=[];sharedBase=[];memberRows=[];memberRowsRoom='';closeTask();closeShared();syncError=msg||'Üyelik doğrulanamadı.';renderPage();setStatus()
 }
 function secureLockHtml(){
  if(authUser)return '<section class="panel v4-lock"><h2>Çalışma alanına erişim</h2><p class="muted">'+esc(syncError||'Üyelik doğrulanıyor.')+'</p><p>Kullanıcı kimliğiniz (UID)</p><p class="v4-authuid">'+esc(authUser.uid)+'</p><form id="v4JoinForm" class="stack"><div class="field"><label for="v4JoinRoom">Oda kodu</label><input id="v4JoinRoom" required maxlength="100" value="'+esc(room)+'"></div><button class="btn primary">Odaya gir</button></form><div class="v4-row"><button class="btn" data-action="v4Personal">Kişisel alan</button><button class="btn" data-action="v4SignOut">Çıkış</button></div></section>';
@@ -822,7 +840,7 @@ async function startV4(){
   await getDb();await loadExtraSdk('auth');authService=firebase.auth();
   if(!authUnsubscribe)authUnsubscribe=authService.onAuthStateChanged(u=>{
    const previous=authUser?.uid;authUser=u;
-   if(u){if(previous!==u.uid){user=u.displayName||u.email?.split('@')[0]||'Kullanıcı';memberRows=[];memberRowsRoom=''}enterRoom(room)}
+   if(u){if(previous!==u.uid){user=raw('og_v5_name_'+u.uid,u.displayName||u.email?.split('@')[0]||'Kullanıcı');memberRows=[];memberRowsRoom=''}enterRoom(room)}
    else{lockSecure('Hesabınızla giriş yapın.');}
   });
   else if(authService.currentUser){authUser=authService.currentUser;enterRoom(room)}
@@ -929,8 +947,204 @@ async function unregisterPushRooms(){
  write(pushRoomsKey(),[])
 }
 
+// V5: separately scoped, member-only conversation and shared budget.
+// Paid switches stay false until Storage/Cloud Functions have been provisioned.
+const V5_CONFIG={chatFilesEnabled:false};
+const V5_COLLECTIONS={chat:'mesajlar_v5',plan:'plan_v5',seen:'sohbet_okundu_v5'};
+let v5Base={chat:[],plan:[],seen:[]},v5Data={chat:[],plan:[],seen:[]},v5Off=[],v5Error={},v5Loaded={},v5Flushing=false,v5Again=false,v5SeenBusy=false,chatDraft='',v5SeenLast=0;
+let budgetMonth=today().slice(0,7),debtEditing='',widgetOpening=false,chatFileBusy=false;
+const v5CacheKey=r=>'og_v5_cache_'+localScope(r),v5QueueKey=r=>'og_v5_queue_'+localScope(r);
+const v5PrefsKey=()=> 'og_v5_prefs_'+actorUid();
+function v5Prefs(){const p=read(v5PrefsKey(),{});return {voice:!!p.voice,quiet:!!p.quiet,quietStart:/^\d{2}:\d{2}$/.test(p.quietStart||'')?p.quietStart:'22:00',quietEnd:/^\d{2}:\d{2}$/.test(p.quietEnd||'')?p.quietEnd:'07:00',widgetDetails:!!p.widgetDetails}}
+function v5Queue(r=room){const q=read(v5QueueKey(r),[]);return Array.isArray(q)?q:[]}
+function v5Apply(base,groups){
+ const m={chat:new Map(base.chat.map(x=>[x.id,x])),plan:new Map(base.plan.map(x=>[x.id,x])),seen:new Map(base.seen.map(x=>[x.id,x]))};
+ for(const group of groups)for(const op of group.ops||[]){if(!m[op.col])continue;if(op.type==='delete')m[op.col].delete(op.id);else m[op.col].set(op.id,{...m[op.col].get(op.id),...op.data,id:op.id})}
+ return {chat:[...m.chat.values()],plan:[...m.plan.values()],seen:[...m.seen.values()]}
+}
+function loadV5(r){const d=read(v5CacheKey(r),{});v5Base={chat:Array.isArray(d.chat)?d.chat:[],plan:Array.isArray(d.plan)?d.plan:[],seen:Array.isArray(d.seen)?d.seen:[]};v5Data=v5Apply(v5Base,v5Queue(r));v5SeenLast=0;chatDraft='';debtEditing=''}
+function stopV5(){for(const off of v5Off)try{off()}catch{}v5Off=[];v5Loaded={};v5Error={};v5Base={chat:[],plan:[],seen:[]};v5Data={chat:[],plan:[],seen:[]};v5SeenLast=0;chatDraft='';debtEditing=''}
+function v5Ref(r,col){return roomRef(r).collection(V5_COLLECTIONS[col])}
+function refreshV5(){
+ if(!ready)return;
+ write(v5CacheKey(room),v5Base);
+ v5Data=v5Apply(v5Base,v5Queue(room));
+ setStatus();syncWidget();
+ if(page==='chat'&&$('chatFeed')){refreshChat();markChatRead()}
+ else if(page==='finance'&&!document.activeElement?.closest?.('#v5DebtForm,#v5BudgetForm'))renderPage();
+ else renderNav();
+}
+function subscribeV5(r,my){
+ if(!V4_CONFIG.secureMode||!authUser||!ready||!authorized)return;
+ for(const off of v5Off)try{off()}catch{}v5Off=[];v5Error={};v5Loaded={};
+ for(const col of ['chat','plan','seen']){
+  if(isPersonal(r)&&col!=='plan')continue;
+  let ref=v5Ref(r,col);if(col==='chat')ref=ref.orderBy('createdAt','desc').limit(120);if(col==='plan')ref=ref.orderBy('updatedAt','desc').limit(500);
+  v5Off.push(ref.onSnapshot({includeMetadataChanges:true},snap=>{
+   if(my!==epoch||!ready)return;if(snap.metadata?.fromCache&&!v5Loaded[col])return;
+   const before=col==='chat'?new Set(v5Base.chat.map(x=>x.id)):null;
+   const oldLoaded=v5Loaded[col];v5Base[col]=snap.docs.map(d=>({id:d.id,...d.data()}));v5Loaded[col]=!snap.metadata?.fromCache;delete v5Error[col];refreshV5();
+   if(col==='chat'&&oldLoaded&&v5Loaded[col]&&page!=='chat'&&v5Base.chat.some(m=>!before.has(m.id)&&m.senderUid!==actorUid())){toast('Yeni mesaj var.');v5ForegroundAlert('Yeni mesajınız var.')}
+   if(v5Loaded[col])flushV5();
+  },err=>{if(my===epoch){v5Error[col]=err.code||err.message;refreshV5()}}))
+ }
+ flushV5()
+}
+function v5Commit(ops){
+ if(!ready||!authUser||!ops.length)return false;
+ const r=room,group={key:uid(),ops};if(!write(v5QueueKey(r),[...v5Queue(r),group])){toast('V5 kayıt kuyruğu yazılamadı.');return false}
+ refreshV5();flushV5();return true
+}
+async function flushV5(){
+ if(v5Flushing){v5Again=true;return}
+ if(!ready||!authUser||!db||!authorized||!navigator.onLine)return;
+ const r=room,my=epoch,qk=v5QueueKey(r),pending=()=>read(qk,[]);v5Flushing=true;
+ try{
+  // Do not block other collections if a particular V5 permission is missing.
+  for(const group of [...pending()]){
+   if(my!==epoch||!authorized||!navigator.onLine)break;
+   if(group.ops.some(op=>v5Error[op.col]))continue;
+   try{
+    const batch=db.batch();
+    for(const op of group.ops){const ref=v5Ref(r,op.col).doc(op.id);if(op.type==='delete')batch.delete(ref);else batch.set(ref,op.data,{merge:true})}
+    await batch.commit();
+    if(my===epoch)v5Base=v5Apply(v5Base,[group]);
+    if(!write(qk,pending().filter(g=>g.key!==group.key)))throw Error('Kuyruk kaydedilemedi.');
+    if(my===epoch)refreshV5();
+   }catch(e){if(my===epoch){for(const op of group.ops)v5Error[op.col]=e.code||e.message;refreshV5()}break}
+  }
+ }finally{v5Flushing=false;if(v5Again){v5Again=false;flushV5()}}
+}
+function v5Notice(col){
+ if(v5Error[col])return '<div class="notice warning">Bu bölüm eşitlenemiyor. V5 Firebase kurallarını ve bağlantıyı kontrol edin. Kayıtlar cihazda bekler. <button class="btn small" data-action="v5Retry">Tekrar dene</button></div>';
+ if(!navigator.onLine)return '<div class="notice">Çevrimdışı · Son kayıtlar ve bekleyen işlemler gösteriliyor.</div>';
+ if(!v5Loaded[col])return '<div class="notice">V5 bağlantısı kuruluyor…</div>';return '';
+}
+function retryV5(){v5Error={};if(ready&&authorized&&navigator.onLine)subscribeV5(room,epoch);else retry();renderPage()}
+function v5Money(value){const n=Number(value);return Number.isFinite(n)&&n>0&&n<=10000000&&Math.abs(n*100-Math.round(n*100))<.00001?Math.round(n*100):null}
+function budgetFor(month=budgetMonth){return v5Data.plan.find(x=>x.kind==='budget'&&x.month===month)}
+function budgetSpent(month=budgetMonth){return expenseRows().filter(x=>x.date?.startsWith(month)).reduce((sum,x)=>sum+Number(x.amount||0),0)}
+function chatSorted(){return [...v5Data.chat].sort((a,b)=>Number(a.createdAt)-Number(b.createdAt)||a.id.localeCompare(b.id))}
+function unreadChat(){if(isPersonal(room))return 0;const seen=Number(v5Data.seen.find(x=>x.id===actorUid())?.seenAt||0);return v5Data.chat.filter(m=>m.senderUid!==actorUid()&&Number(m.createdAt)>seen).length}
+function chatRowsHtml(){
+ const seen=v5Data.seen.filter(x=>x.id!==actorUid());
+ return chatSorted().map(m=>{
+  const own=m.senderUid===actorUid(),pending=v5Queue().some(g=>g.ops.some(op=>op.col==='chat'&&op.id===m.id&&op.type!=='delete')),readBy=seen.filter(x=>Number(x.seenAt)>=Number(m.createdAt)).length;
+  const isFile=m.kind==='file',canDelete=own||isAdmin();
+  return '<article class="v5-message '+(own?'own':'other')+'"><div class="v5-bubble"><div class="v5-message-author">'+esc(own?'Siz':m.senderName||'Üye')+'</div><div class="v5-message-text">'+esc(m.text||'')+'</div>'+(isFile?'<button class="btn small" data-action="v5ChatDownload" data-id="'+esc(m.id)+'">Dosyayı indir · '+esc(m.file?.name||'Dosya')+'</button>':'')+'<div class="v5-chat-meta"><span>'+esc(timeFmt(m.createdAt))+(own?' · '+(pending?'Bekliyor':readBy?'Okundu':'Gönderildi'):'')+'</span><span><button class="btn small" data-action="v5ChatTask" data-id="'+esc(m.id)+'">Göreve çevir</button>'+(canDelete?'<button class="btn small danger" data-action="v5ChatDelete" data-id="'+esc(m.id)+'">Sil</button>':'')+'</span></div></div></article>'
+ }).join('')||'<div class="v5-chat-empty"><strong>Henüz mesaj yok.</strong><p class="muted">Odadaki üyelerle konuşmaya başlayın.</p></div>'
+}
+function chatHtml(){
+ if(isPersonal(room))return headline('Sohbet','Ortak çalışma alanına özel mesajlaşma.',false)+'<div class="panel">Sohbet için ortak odaya geçin.</div>';
+ return headline('Sohbet',roomLabel(room)+' · Sadece aktif oda üyeleri',false)+
+ '<div id="chatNotice">'+v5Notice('chat')+'</div><section class="panel v5-chat-panel"><div class="v5-chat-top"><strong>Oda sohbeti</strong><span class="tag '+(v5Loaded.chat?'good':'warn')+'">'+(v5Loaded.chat?'Bağlı':'Yerel')+'</span></div><div id="chatFeed" class="v5-chat-feed">'+chatRowsHtml()+'</div><form id="v5ChatForm" class="v5-compose"><textarea id="v5ChatInput" rows="2" maxlength="2000" required placeholder="Mesaj yaz…" aria-label="Mesaj">'+esc(chatDraft)+'</textarea><div class="row-wrap"><button type="button" class="btn small" data-action="v5ChatFile" '+(!V5_CONFIG.chatFilesEnabled?'disabled title="Firebase Storage henüz kapalı"':'')+'>Dosya / fotoğraf</button><button class="btn primary" type="submit">Gönder</button></div><input type="file" id="v5ChatFileInput" accept="image/jpeg,image/png,image/webp,application/pdf,.docx,.xlsx,.pptx,.txt,audio/webm,audio/mp4,audio/mpeg,audio/ogg" hidden></form><p class="tiny muted">Son 120 mesaj gösterilir. Dosya paylaşımı '+(V5_CONFIG.chatFilesEnabled?'etkin.':'kurulumdan sonra etkinleşecek.')+'</p></section>';
+}
+function refreshChat(){
+ const feed=$('chatFeed');if(!feed)return;
+ const dist=feed.scrollHeight-feed.scrollTop-feed.clientHeight;feed.innerHTML=chatRowsHtml();if(dist<100)feed.scrollTop=feed.scrollHeight;
+ if($('chatNotice'))$('chatNotice').innerHTML=v5Notice('chat');
+}
+async function markChatRead(){
+ if(v5SeenBusy||!ready||page!=='chat'||isPersonal(room)||!navigator.onLine||document.hidden||!authorized||!v5Loaded.chat||!v5Loaded.seen||v5Error.seen)return;
+ const last=Math.max(0,...v5Data.chat.filter(m=>m.senderUid!==actorUid()).map(m=>Number(m.createdAt)||0)),previous=Math.max(v5SeenLast,Number(v5Data.seen.find(x=>x.id===actorUid())?.seenAt||0));
+ if(last<=previous)return;
+ const r=room,my=epoch;v5SeenBusy=true;try{await v5Ref(r,'seen').doc(actorUid()).set({uid:actorUid(),seenAt:last,updatedAt:Date.now()},{merge:true});if(my===epoch)v5SeenLast=last}catch(e){if(my===epoch)v5Error.seen=e.code||e.message}finally{v5SeenBusy=false}
+}
+function sendChat(text){
+ text=String(text||'').trim();if(!text||text.length>2000||!ready||!authUser||isPersonal(room))return false;
+ if(v5Commit([{col:'chat',type:'add',id:uid(),data:{kind:'text',text,senderUid:actorUid(),senderName:actorName().slice(0,80),createdAt:Date.now()}}])){
+  chatDraft='';if($('v5ChatInput'))$('v5ChatInput').value='';if($('chatFeed'))$('chatFeed').scrollTop=$('chatFeed').scrollHeight;return true;
+ }return false
+}
+function chatToTask(id){const m=v5Data.chat.find(x=>x.id===id);if(!m)return;openTask();$('taskText').value=(m.text||m.file?.name||'Sohbet görevi').slice(0,200);$('taskNote').value=('Sohbet · '+(m.senderName||'Üye')+' · '+timeFmt(m.createdAt)+'\n'+(m.text||'')).slice(0,5000)}
+async function deleteChat(id){
+ const m=v5Data.chat.find(x=>x.id===id);if(!m||(!isAdmin()&&m.senderUid!==actorUid())||!confirm('Mesaj bu oda için silinsin mi?'))return;
+ if(m.kind==='file'){if(!V5_CONFIG.chatFilesEnabled||!navigator.onLine){toast('Dosya mesajını silmek için Storage bağlantısı gerekir.');return}try{await loadExtraSdk('storage');await firebase.storage().ref(chatFilePath(room,id)).delete()}catch(e){if(e.code!=='storage/object-not-found'){toast('Dosya silinemedi.');return}}}
+ v5Commit([{col:'chat',type:'delete',id}])
+}
+function financeHtml(){
+ const row=budgetFor(),spent=budgetSpent(),limit=Number(row?.amount||0),remaining=limit-spent,pct=limit?Math.round(spent/limit*100):0;
+ const debts=v5Data.plan.filter(x=>x.kind==='debt').sort((a,b)=>Number(b.updatedAt)-Number(a.updatedAt)),open=debts.filter(x=>!x.settled),sum=open.reduce((s,x)=>s+Number(x.amount||0),0),balance=new Map();
+ for(const x of open){balance.set(x.debtor,(balance.get(x.debtor)||0)-Number(x.amount||0));balance.set(x.creditor,(balance.get(x.creditor)||0)+Number(x.amount||0))}
+ const canBudget=isAdmin(),editing=debts.find(x=>x.id===debtEditing);
+ return headline('Bütçe ve borçlar','Ortak harcamalar ve kişilerin açık borçları.',false)+v5Notice('plan')+
+ '<div class="settings-grid"><section class="panel"><div class="panel-head"><h3>Aylık bütçe</h3><input id="v5BudgetMonth" type="month" value="'+esc(budgetMonth)+'" aria-label="Bütçe ayı"></div><div class="v3-pairs"><div class="metric"><div class="m-label">Harcama</div><div class="v3-amount">'+trMoney(spent)+'</div></div><div class="metric"><div class="m-label">'+(limit?'Kalan bütçe':'Bütçe limiti')+'</div><div class="v3-amount" style="color:'+(remaining<0&&limit?'var(--bad)':'var(--good)')+'">'+(limit?trMoney(remaining):'Belirlenmedi')+'</div></div></div>'+(limit?'<div class="section-gap v5-progress"><span style="width:'+Math.min(100,Math.max(0,pct))+'%;background:'+(pct>100?'var(--bad)':'var(--good)')+'"></span></div><p class="muted tiny">%'+pct+' kullanıldı · Limit '+trMoney(limit)+'</p>':'')+
+ (canBudget?'<form id="v5BudgetForm" class="row-wrap section-gap"><div class="field" style="flex:1"><label for="v5BudgetAmount">Aylık limit (TL)</label><input id="v5BudgetAmount" type="number" step="0.01" min="0.01" max="10000000" required value="'+(limit?limit/100:'')+'"></div><button class="btn primary">Kaydet</button></form>':'<p class="muted tiny">Bütçe limitini yönetici belirler.</p>')+'<button class="btn small section-gap" data-action="v5ExpenseOpen">Giderleri aç</button></section>'+
+ '<section class="panel"><h3>Borç ve alacak özeti</h3><div class="v3-amount">'+trMoney(sum)+'</div><p class="muted tiny">'+open.length+' açık kayıt</p>'+[...balance].map(([n,a])=>'<div class="row-between section-gap"><span>'+esc(n)+'</span><strong style="color:'+(a<0?'var(--bad)':'var(--good)')+'">'+trMoney(Math.abs(a))+' '+(a<0?'borç':a>0?'alacak':'net')+'</strong></div>').join('')+'<p class="tiny muted">Borçlar elle kaydedilir; alışveriş giderlerine ikinci kez eklenmez.</p></section></div>'+
+ '<section class="panel section-gap"><h3>'+(editing?'Borcu düzenle':'Yeni borç / alacak')+'</h3><form id="v5DebtForm" class="form-grid"><div class="field"><label for="v5Creditor">Alacaklı (ödeyen)</label><input id="v5Creditor" required maxlength="80" list="v5People" value="'+esc(editing?.creditor||user||'')+'"></div><div class="field"><label for="v5Debtor">Borçlu</label><input id="v5Debtor" required maxlength="80" list="v5People" value="'+esc(editing?.debtor||'')+'"></div><datalist id="v5People">'+allPeople().map(x=>'<option value="'+esc(x)+'"></option>').join('')+'</datalist><div class="field"><label for="v5DebtAmount">Tutar (TL)</label><input required id="v5DebtAmount" type="number" min="0.01" max="10000000" step="0.01" value="'+(editing?editing.amount/100:'')+'"></div><div class="field"><label for="v5DebtDate">Tarih</label><input type="date" required id="v5DebtDate" value="'+esc(editing?.date||today())+'"></div><div class="field full"><label for="v5DebtText">Açıklama</label><input id="v5DebtText" required maxlength="200" value="'+esc(editing?.text||'')+'"></div><button class="btn primary" type="submit">'+(editing?'Güncelle':'Borç ekle')+'</button>'+(editing?'<button class="btn" type="button" data-action="v5DebtCancel">Vazgeç</button>':'')+'</form></section>'+
+ '<section class="panel section-gap"><h3>Borç kayıtları</h3><div class="v5-list">'+(debts.map(x=>{const can=isAdmin()||x.creatorUid===actorUid();return '<article class="v3-record"><div><strong>'+esc(x.text)+'</strong><p>'+esc(x.debtor)+' → '+esc(x.creditor)+' · '+esc(dateFmt(x.date))+'</p><div class="v3-amount">'+trMoney(x.amount)+'</div><span class="tag '+(x.settled?'good':'warn')+'">'+(x.settled?'Ödendi':'Açık')+'</span></div>'+(can?'<div class="v3-record-actions"><button class="btn small" data-action="v5DebtToggle" data-id="'+esc(x.id)+'">'+(x.settled?'Yeniden aç':'Ödendi')+'</button><button class="btn small" data-action="v5DebtEdit" data-id="'+esc(x.id)+'">Düzenle</button><button class="btn small danger" data-action="v5DebtDelete" data-id="'+esc(x.id)+'">Sil</button></div>':'')+'</article>'}).join('')||'<p class="muted">Henüz borç kaydı yok.</p>')+'</div><p class="tiny muted">Son 500 bütçe ve borç kaydı gösterilir.</p></section>'
+}
+function saveBudget(month,value){
+ const amount=v5Money(value);if(!isAdmin()||!amount||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return false;
+ return v5Commit([{col:'plan',type:'set',id:'budget_'+month,data:{kind:'budget',month,amount,updatedAt:Date.now(),updatedByUid:actorUid()}}])
+}
+function canDebt(d){return !!d&&d.kind==='debt'&&(isAdmin()||d.creatorUid===actorUid())}
+function saveDebt(fields,id=''){
+ const {creditor,debtor,text,date,value}=fields,amount=v5Money(value),old=id?v5Data.plan.find(x=>x.id===id):null;
+ if(!amount||!creditor||!debtor||tr(creditor)===tr(debtor)||!text||!/^\d{4}-\d{2}-\d{2}$/.test(date)||(id&&!canDebt(old)))return false;
+ return v5Commit([{col:'plan',type:'set',id:id||uid(),data:{kind:'debt',creditor:creditor.slice(0,80),debtor:debtor.slice(0,80),text:text.slice(0,200),date,amount,settled:!!old?.settled,creatorUid:old?.creatorUid||actorUid(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()}}])
+}
+function debtAction(id,a){const d=v5Data.plan.find(x=>x.id===id);if(!canDebt(d))return;if(a==='edit'){debtEditing=id;renderPage();return}if(a==='delete'){if(confirm('Bu borç kaydı silinsin mi?'))v5Commit([{col:'plan',type:'delete',id}]);return}v5Commit([{col:'plan',type:'set',id,data:{settled:!d.settled,updatedAt:Date.now()}}])}
+function v5SettingsHtml(){
+ const p=v5Prefs();
+ return '<section class="panel section-gap"><div class="panel-head"><h3>Bildirim ve cihaz</h3><span class="tag good">V5</span></div><form id="v5DeviceForm" class="stack"><label class="v4-checklabel"><input type="checkbox" id="v5Voice" '+(p.voice?'checked':'')+'> Görev başlığını Türkçe sesli oku (cihazın TTS sesi)</label><label class="v4-checklabel"><input id="v5Quiet" type="checkbox" '+(p.quiet?'checked':'')+'> Sessiz saatlerde ses ve titreşimi kapat</label><div class="form-grid"><div class="field"><label for="v5QuietStart">Başlangıç</label><input id="v5QuietStart" type="time" value="'+esc(p.quietStart)+'"></div><div class="field"><label for="v5QuietEnd">Bitiş</label><input id="v5QuietEnd" type="time" value="'+esc(p.quietEnd)+'"></div></div><label class="v4-checklabel"><input type="checkbox" id="v5WidgetDetails" '+(p.widgetDetails?'checked':'')+'> Android widget üzerinde görev adları ve gider tutarı görünsün</label><div class="row-wrap"><button class="btn primary">Kaydet</button><button type="button" class="btn small" data-action="notifications">Bildirim izni</button><button type="button" class="btn small" data-action="v5TestVoice">Sesli uyarıyı dene</button></div></form><p class="tiny muted">Ayarlar bu cihaz içindir. Android widget eklemek için ana ekrana uzun basın. Uzak push ve bulut dosya paylaşımı: '+(V4_CONFIG.pushEnabled||V4_CONFIG.attachmentsEnabled||V5_CONFIG.chatFilesEnabled?'kurulu seçenekleri kontrol edin.':'kapalı; ek kurulum gerekir.')+'</p></section>'
+}
+function isQuiet(p=v5Prefs()){if(!p.quiet||p.quietStart===p.quietEnd)return false;const d=new Date(),h=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return p.quietStart<p.quietEnd?h>=p.quietStart&&h<p.quietEnd:h>=p.quietStart||h<p.quietEnd}
+function v5ForegroundAlert(text,force=false){
+ const p=v5Prefs();if(!force&&(!p.voice||isQuiet(p)))return;
+ try{if(window.OrtakNative?.speak){window.OrtakNative.speak(text.slice(0,200));return}
+  if('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){const u=new SpeechSynthesisUtterance(text.slice(0,200));u.lang='tr-TR';speechSynthesis.speak(u);return}
+ }catch{}
+ if(force)toast('Bu cihaz sesli okumayı desteklemiyor.')
+}
+function voiceTask(){
+ if(!ready||!$('taskDialog').open)return;
+ if(window.OrtakNative?.recognizeSpeech){window.OrtakNative.recognizeSpeech();return}
+ const C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C){toast('Bu tarayıcı sesle görev girişini desteklemiyor.');return}
+ try{const rec=new C();rec.lang='tr-TR';rec.interimResults=false;rec.onresult=e=>receiveSpeech(e.results[0][0].transcript);rec.onerror=()=>toast('Ses tanınamadı. Mikrofon iznini kontrol edin.');rec.start()}catch{toast('Ses girişini başlatamadım.')}
+}
+function receiveSpeech(text){if(ready&&$('taskDialog').open&&editorEpoch===epoch){$('taskText').value=String(text||'').trim().slice(0,200);$('taskText').focus()}}
+window.v5ReceiveSpeech=receiveSpeech;
+function syncWidget(){
+ if(!window.OrtakNative?.syncWidget)return;
+ try{
+  if(!ready||!authUser){window.OrtakNative.syncWidget(JSON.stringify({ready:false}));return}
+  const p=v5Prefs(),due=orderTasks(tasks.filter(t=>!t.done&&(dateDue(t)==='today'||dateDue(t)==='overdue'||t.priority==='Acil'))).slice(0,3);
+  window.OrtakNative.syncWidget(JSON.stringify({ready:true,count:tasks.filter(t=>!t.done).length,today:tasks.filter(t=>!t.done&&dateDue(t)==='today').length,shopping:sharedRows.filter(x=>x.kind==='shopping'&&!x.done&&!x.shoppingArchived).length,details:p.widgetDetails,names:p.widgetDetails?due.map(t=>t.text.slice(0,70)):[],spent:p.widgetDetails?trMoney(budgetSpent(today().slice(0,7))):'',voice:p.voice,quiet:p.quiet,quietStart:p.quietStart,quietEnd:p.quietEnd}))
+ }catch{}
+}
+window.v5OpenNewTask=()=>{widgetOpening=true;if(ready){widgetOpening=false;openTask()}};
+function v5HandleReady(){if(widgetOpening&&ready){widgetOpening=false;openTask()}syncWidget()}
+function chatFilePath(r,id){return 'odalar/'+keyRoom(r)+'/sohbet_v5/'+id+'/file'}
+function chatMime(file){const m=fileMime(file);if(m)return m;const ext=String(file.name).split('.').pop().toLowerCase();return {webm:'audio/webm',m4a:'audio/mp4',mp3:'audio/mpeg',ogg:'audio/ogg'}[ext]||''}
+async function uploadChatFile(file){
+ if(!V5_CONFIG.chatFilesEnabled||!ready||!authorized||!navigator.onLine||isPersonal(room)||chatFileBusy||!file)return;
+ const mime=chatMime(file);if(!mime||file.size<=0||file.size>FILE_LIMIT){toast('Dosya türü desteklenmiyor veya 5 MB sınırı aşıldı.');return}
+ const r=room,owner=actorUid(),id=uid(),name=String(file.name).slice(0,180),author=actorName().slice(0,80);let ref;chatFileBusy=true;
+ try{await loadExtraSdk('storage');if(owner!==actorUid())throw Error('Oturum değişti.');ref=firebase.storage().ref(chatFilePath(r,id));await ref.put(file,{contentType:mime,customMetadata:{uploaderUid:owner}});
+  await v5Ref(r,'chat').doc(id).set({kind:'file',text:'Dosya: '+name,senderUid:owner,senderName:author,createdAt:Date.now(),file:{name,mime,size:file.size}});toast('Dosya gönderildi.')
+ }catch(e){if(ref)try{await ref.delete()}catch{}toast('Dosya gönderilemedi: '+(e.code||e.message))}finally{chatFileBusy=false}
+}
+async function downloadChatFile(id){
+ const m=v5Data.chat.find(x=>x.id===id&&x.kind==='file');if(!m||!V5_CONFIG.chatFilesEnabled||!authUser||!navigator.onLine){toast('Dosya paylaşımı için Storage kurulumu gerekli.');return}
+ try{const token=await authUser.getIdToken(),bucket=firebaseConfig.storageBucket,path=chatFilePath(room,id);const res=await fetch('https://firebasestorage.googleapis.com/v0/b/'+encodeURIComponent(bucket)+'/o/'+encodeURIComponent(path)+'?alt=media',{headers:{Authorization:'Firebase '+token},cache:'no-store'});if(!res.ok)throw Error('Dosya alınamadı.');const blob=await res.blob();if(blob.size>FILE_LIMIT)throw Error('Boyut sınırı.');
+  if(window.OrtakNative?.saveBinary){const reader=new FileReader();reader.onload=()=>window.OrtakNative.saveBinary(m.file.name,m.file.mime,String(reader.result).split(',')[1]);reader.readAsDataURL(blob);return}
+  const object=URL.createObjectURL(blob),a=document.createElement('a');a.href=object;a.download=m.file.name;a.click();setTimeout(()=>URL.revokeObjectURL(object),5000)
+ }catch(e){toast('Dosya indirilemedi. Storage ve CORS ayarını kontrol edin.')}
+}
+document.addEventListener('input',e=>{if(e.target.id==='v5ChatInput')chatDraft=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='v5BudgetMonth'&&/^\d{4}-\d{2}$/.test(e.target.value)){budgetMonth=e.target.value;renderPage()}if(e.target.id==='v5ChatFileInput'){const f=e.target.files?.[0];e.target.value='';uploadChatFile(f)}});
+document.addEventListener('submit',e=>{
+ const id=e.target.id;
+ if(id==='v5ChatForm'){e.preventDefault();sendChat($('v5ChatInput').value)}
+ if(id==='v5BudgetForm'){e.preventDefault();if(saveBudget(budgetMonth,$('v5BudgetAmount').value)){document.activeElement?.blur();renderPage();toast('Bütçe kaydedildi.')}else toast('Geçerli bütçe tutarı girin.')}
+ if(id==='v5DebtForm'){e.preventDefault();if(saveDebt({creditor:$('v5Creditor').value.trim(),debtor:$('v5Debtor').value.trim(),text:$('v5DebtText').value.trim(),date:$('v5DebtDate').value,value:$('v5DebtAmount').value},debtEditing)){debtEditing='';document.activeElement?.blur();renderPage();toast('Borç kaydedildi.')}else toast('Farklı kişiler, geçerli tarih ve tutar girin.')}
+ if(id==='v5DeviceForm'){e.preventDefault();write(v5PrefsKey(),{voice:$('v5Voice').checked,quiet:$('v5Quiet').checked,quietStart:$('v5QuietStart').value,quietEnd:$('v5QuietEnd').value,widgetDetails:$('v5WidgetDetails').checked});syncWidget();document.activeElement?.blur();renderPage();toast('Cihaz ayarları kaydedildi.')}
+});
+window.addEventListener('visibilitychange',()=>{if(!document.hidden&&page==='chat')markChatRead()});
+
 initPwa();
-renderNav();startV4();setInterval(checkReminders,20000);setInterval(()=>{if(ready&&navigator.onLine){if(queue(room).length&&!syncError)flushQueue();if(sharedQueue(room).length&&!sharedError)flushShared()}},15000);
+renderNav();startV4();setInterval(checkReminders,20000);setInterval(()=>{if(ready&&navigator.onLine){if(queue(room).length&&!syncError)flushQueue();if(sharedQueue(room).length&&!sharedError)flushShared();if(v5Queue(room).length)flushV5()}},15000);
 </script>
 </body>
 </html>

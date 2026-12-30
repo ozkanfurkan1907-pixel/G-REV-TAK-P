@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='4.1.0';
+const VERSION='5.0.0';
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='ortak-gorevler-'+encodeURIComponent(self.registration.scope)+'-';
 const CACHE=PREFIX+'v'+VERSION;
