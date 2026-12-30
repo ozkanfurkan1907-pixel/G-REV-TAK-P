@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='5.1.0';
+const VERSION='5.2.0';
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='ortak-gorevler-'+encodeURIComponent(self.registration.scope)+'-';
 const CACHE=PREFIX+'v'+VERSION;
@@ -52,7 +52,7 @@ self.addEventListener('fetch',event=>{
  if(!OPTIONAL.includes(url.href)&&url.href!==CORE)return;
  event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const res=await network(req);if(res.ok){await cache.put(req,res.clone());return res}return await cache.match(req)||res}catch{return await cache.match(req)||Response.error()}})());
 });
-self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const all=await self.clients.matchAll({type:'window',includeUncontrolled:true});const existing=all.find(c=>c.url.startsWith(self.registration.scope));if(existing)return existing.focus();return self.clients.openWindow('./')})())});
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const all=await self.clients.matchAll({type:'window',includeUncontrolled:true});const existing=all.find(c=>c.url.startsWith(self.registration.scope));const route=event.notification.data?.ogAlert;if(existing){if(route)existing.postMessage({type:'OG_ALERT_OPEN',route});return existing.focus()}return self.clients.openWindow(route?'./#og-alert='+encodeURIComponent(JSON.stringify(route)):'./')})())});
 
 // Enable only after completing the Firebase V4 setup and setting the web VAPID key in index.html.
 const PUSH_ENABLED=false;
