@@ -83,7 +83,7 @@ const firebaseConfig = {
 'use strict';
 // İlk kurulumda mevcut V3 bağlantısını bozmamak için güvenli mod kapalıdır.
 // Firebase Authentication + üyelik kuralları kurulduktan sonra true yapın.
-const V4_CONFIG={secureMode:false,attachmentsEnabled:false,pushEnabled:false,vapidKey:''};
+const V4_CONFIG={secureMode:true,attachmentsEnabled:false,pushEnabled:false,vapidKey:''};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=v=>String(v??'').toLocaleLowerCase('tr-TR');
