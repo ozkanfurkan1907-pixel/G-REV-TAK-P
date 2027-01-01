@@ -79,7 +79,7 @@
 <aside class="sidebar">
   <div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAETklEQVR4nO3csXHbQBCF4ZXHZagABU4UuQaHSt2IalAjbsE1OFKighxwhsORQBDEu8O+vfu/zFZgzOLH+sgR+fD49BLAXt+yLwC1ERAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBATJ9+wL2OPH82v2JXTx8f6WfQl3e6jyReOjRnNNlZgKBDRbOpf8M7IOaOZ0Ljln5HuIpp4z51E4biDneeUyXEV2G4h6VhgOxysgwwG5cRuRUUBuo7FlNSiXgKyG4s9nXC4BoSiLgHyep0JMhpYfkMkgKnIYXX5AKC05IIdnqLT0AbKBIMkMKP3pGUPuGNlAkBAQJAQESVpAHIAaShwmGwgSAoKEgCAhIEgICBICgoSAICEgSEp+ucIY/v75efnHX7//ZV2Jgg2U41M9i39TAgEluNZKxYYI6GjrlZRriIAOVa6PmwjoOOPVEwQEEQEdZMj1EwR0jO31lHs3iIC6G7ieIKDexq4nCKir4esJAupn1FPzJwTUxV311F0/QUDpStcTBNTDDEefMwJqbKp6goDamq2eIKCGJqwnCKiVOesJAmpikrd8FhGQap63fBYR0HHGqyeqf6wn/ZMx0x59zgpvoMVPxhx5HKGeqBvQys07piHqOSkZ0M2b17sh6jkrGdAW/RqinkvDBhR9Gpr5LZ9FIwcUqfd7hvUTwwcUTRviP6+vSgZ07+1p0hD1LCoZ0A5iQ9RzTdWAdtyn3Q1Rz4qqAcVRDVHPusIBRf+GeNF+U+2AomdDk/+exkblA4pjz0OtLmAYIwQUHRri6LPRIAFF04aoZ7txAopGDVHPXYYKKOSGqOdeowUUQkPUs8OAAYXB67J5jBlQ9FwSrJ9LwwYUfe409XwyckDR+n5Tz1eDBxTt7jr1LBo/oGhx76nnmikCCq0A6lkxS0CxtwPqWTdRQEENHcwVUNzZEMHdNF1AsTkL6tlixoBiNY7Tj6hno0kDiiuhUM+9an/BlIhcdPNuIDRBQJAQECQEBAkBQUJAkKQF9PH+lvVPjydxmGwgSAgIEgKCJDMgjkFN5I6RDQRJckAsIVH6ANlAkOQHlP4M1eUwuvyAwmMQ5ZgMzSIg1OUSkMnzVIXPuFwCCqehmLMalFFAYTYaT24j8goo/AZkxXA4D49PL9nXsOzH82v2JRgxTOfEbgOd2Y7seM6j8N1AZzOvIud0TgoEdDJbRv7pnJQJ6NKoMVWJ5lLJgODD9xCNEggIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKC5D+0yC5UX/vdTgAAAABJRU5ErkJggg==" alt=""><div>Ortak Görevler<small>Görev yönetimi</small></div></div>
   <nav class="nav" aria-label="Ana menü" id="desktopNav"></nav>
-  <div class="sidebar-foot"><div class="roomside"><span>Çalışma alanı</span><strong id="sideRoom">—</strong><span id="sideUser">—</span></div><span>Ortak Görevler · V5.5 Medya</span></div>
+  <div class="sidebar-foot"><div class="roomside"><span>Çalışma alanı</span><strong id="sideRoom">—</strong><span id="sideUser">—</span></div><span>Ortak Görevler · V5.5.1 Medya</span></div>
 </aside>
 <div class="main">
 <header class="topbar">
@@ -131,6 +131,7 @@
 </form></dialog>
 <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button id="undoBtn" hidden>Geri al</button><button id="toastClose" aria-label="Kapat">×</button></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
+<input type="file" id="v5ChatFileInput" accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm,audio/webm,audio/mp4,audio/mpeg,audio/ogg,audio/wav,application/pdf,.mov,.m4a,.heic" hidden>
 <dialog id="v55Preview"><div class="dialog-head"><h3 id="v55PreviewTitle">Medya</h3><button class="btn small" type="button" data-action="v55CloseMedia">Kapat</button></div><div id="v55PreviewBody" class="section-gap"></div><div class="dialog-actions"><button class="btn primary" type="button" id="v55Download" data-action="v55Download" disabled>İndir</button></div></dialog>
 <dialog id="v55VoiceDialog"><h3>Sesli mesaj</h3><p id="v55VoiceStatus" role="status"></p><div class="dialog-actions"><button class="btn" type="button" data-action="v55VoiceCancel">İptal</button><button class="btn primary" type="button" data-action="v55VoiceSend" id="v55VoiceSend" disabled>Durdur ve gönder</button></div></dialog>
 <script>
@@ -491,7 +492,7 @@ document.addEventListener('click',async e=>{
  case 'v5Retry':retryV5();break;
  case 'v5ChatTask':chatToTask(b.dataset.id);break;
  case 'v5ChatDelete':deleteChat(b.dataset.id);break;
- case 'v5ChatFile':if(v55Enabled()&&!v55Busy)$('v5ChatFileInput').click();else toast('Medya göndermek için bağlantınızı kontrol edin.');break;
+ case 'v5ChatFile':v55ChooseFile();break;
  case 'v55OpenMedia':v55OpenMedia(b.dataset.id);break;
  case 'v55CloseMedia':v55ClosePreview();break;
  case 'v55Download':v55Download();break;
@@ -839,7 +840,7 @@ function checkPwaController(){
  if(!controller){setPwa('','Hazırlanıyor. Kurulumdan sonra uygulamayı yeniden açın.');return}
  if(typeof MessageChannel==='undefined'){setPwa('','Önbellek durumu doğrulanamadı.');return}
  let channel=new MessageChannel(),timer=setTimeout(()=>{if(probe===pwaProbe)setPwa('bad','Çevrimdışı önbellek yanıt vermedi. Dosyaları güncelleyin ve tekrar açın.')},5000);
- channel.port1.onmessage=e=>{clearTimeout(timer);if(probe!==pwaProbe){channel.port1.close();return}const m=e.data;if(m?.type==='OG_CACHE_STATUS'&&m.core&&m.version==='5.5.0'){setPwa(m.missing?.length?'':'good',m.missing?.length?'Çevrimdışı açılış hazır; eksik PWA dosyaları: '+m.missing.join(', '):'Çevrimdışı açılış hazır · V5.4')}else setPwa('bad','Eski veya eksik çevrimdışı kurulum. İnternet açıkken siteyi yeniden açın.');channel.port1.close()};
+ channel.port1.onmessage=e=>{clearTimeout(timer);if(probe!==pwaProbe){channel.port1.close();return}const m=e.data;if(m?.type==='OG_CACHE_STATUS'&&m.core&&m.version==='5.5.1'){setPwa(m.missing?.length?'':'good',m.missing?.length?'Çevrimdışı açılış hazır; eksik PWA dosyaları: '+m.missing.join(', '):'Çevrimdışı açılış hazır · V5.5.1')}else setPwa('bad','Eski veya eksik çevrimdışı kurulum. İnternet açıkken siteyi yeniden açın.');channel.port1.close()};
  controller.postMessage({type:'OG_CACHE_STATUS'},[channel.port2])
 }
 async function initPwa(){
@@ -1224,7 +1225,7 @@ async function downloadChatFile(id){
  }catch(e){toast('Dosya indirilemedi. Storage ve CORS ayarını kontrol edin.')}
 }
 document.addEventListener('input',e=>{if(e.target.id==='v5ChatInput')chatDraft=e.target.value});
-document.addEventListener('change',e=>{if(e.target.id==='v5BudgetMonth'&&/^\d{4}-\d{2}$/.test(e.target.value)){budgetMonth=e.target.value;renderPage()}if(e.target.id==='v5ChatFileInput'){const f=e.target.files?.[0];e.target.value='';v55Upload(f)}});
+document.addEventListener('change',e=>{if(e.target.id==='v5BudgetMonth'&&/^\d{4}-\d{2}$/.test(e.target.value)){budgetMonth=e.target.value;renderPage()}});
 document.addEventListener('submit',e=>{
  const id=e.target.id;
  if(id==='v5ChatForm'){e.preventDefault();sendChat($('v5ChatInput').value)}
@@ -1784,8 +1785,8 @@ function v54ChatHtml(){
  '<div id="chatFeed" class="v5-chat-feed">'+v54ChatRows()+'</div>'+
  '<form id="v5ChatForm" class="v5-compose"><div id="v54ReplyBox">'+v54ReplyHtml()+'</div><textarea id="v5ChatInput" rows="2" required maxlength="2000" placeholder="Mesaj yaz… (Enter: gönder)" enterkeyhint="send" aria-label="Mesaj">'+esc(chatDraft)+'</textarea><div class="row-wrap"><button type="button" class="btn small secondary" data-action="v53GifOpen">GIF</button>'+
  '<button type="button" class="btn small" data-action="v5ChatFile" '+(!v55Enabled()?'disabled':'')+'>Medya / dosya</button><button type="button" class="btn small" data-action="v55Voice" '+(!v55Enabled()?'disabled':'')+'>Ses kaydet</button>'+
- '<button class="btn primary" type="submit">Gönder</button></div><input type="file" id="v5ChatFileInput" accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm,audio/webm,audio/mp4,audio/mpeg,audio/ogg,audio/wav,application/pdf,.mov,.m4a,.heic" hidden></form>'+
- '<p class="tiny muted">Enter gönderir · Shift+Enter yeni satır. Arama yüklü mesajlarda yapılır; daha eski mesajları isteğe göre yükleyin. Dosya paylaşımı: fotoğraf 12 MB, video 50 MB, ses 15 MB. Medya 30 gün sonra silinir. <span id="v55UploadStatus" role="status"></span></p></section></div></div>'
+ '<button class="btn primary" type="submit">Gönder</button></div></form>'+
+ '<p class="tiny muted">Enter gönderir · Shift+Enter yeni satır. Arama yüklü mesajlarda yapılır; daha eski mesajları isteğe göre yükleyin. Dosya paylaşımı: fotoğraf 12 MB, video 50 MB, ses 15 MB. Medya 30 gün sonra silinir. <span id="v55UploadStatus" role="status">'+esc(v55UploadMessage)+'</span></p></section></div></div>'
 }
 function v54RefreshChat(){
  const feed=$('chatFeed');if(!feed)return;const dist=feed.scrollHeight-feed.scrollTop-feed.clientHeight,top=feed.scrollTop;
@@ -1926,7 +1927,7 @@ const V55_MB=1024*1024;
 const V55_MIMES={'image/jpeg':12,'image/png':12,'image/gif':12,'image/webp':12,'image/heic':12,'image/heif':12,'video/mp4':50,'video/quicktime':50,'video/webm':50,'audio/mp4':15,'audio/mpeg':15,'audio/webm':15,'audio/ogg':15,'audio/wav':15,'application/pdf':12};
 const V55_EXT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',heic:'image/heic',heif:'image/heif',mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm',m4a:'audio/mp4',mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',pdf:'application/pdf'};
 const V55_ID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-let v55Busy=false,v55Preview=null,v55PreviewSerial=0,v55Recording=null,v55RecordSerial=0;
+let v55PickScope=null,v55UploadMessage='',v55Busy=false,v55Preview=null,v55PreviewSerial=0,v55Recording=null,v55RecordSerial=0;
 const v55Enabled=()=>ready&&authorized&&!!authUser&&navigator.onLine&&!isPersonal(room)&&(!v54Peer||v54PeerAllowed(v54Peer));
 function v55Scope(){return {room:keyRoom(room),peer:v54Peer,uid:actorUid(),epoch,auth:authUser}}
 function v55Current(s){return v55Enabled()&&s.room===keyRoom(room)&&s.peer===v54Peer&&s.uid===actorUid()&&s.epoch===epoch&&s.auth===authUser}
@@ -1938,7 +1939,21 @@ function v55MediaHtml(m){
  const title=f.mime.startsWith('audio/')?'Sesi dinle':f.mime.startsWith('video/')?'Videoyu izle':f.mime.startsWith('image/')?'Fotoğrafı aç':'Dosyayı aç';
  return '<div class="v55-media-info"><small>'+esc((f.size/V55_MB).toFixed(2)+' MB · '+timeFmt(f.expiresAt)+' tarihine kadar')+'</small><button class="btn small" data-action="v55OpenMedia" data-id="'+esc(m.id)+'" '+(!v55Enabled()?'disabled':'')+'>'+title+'</button></div>';
 }
-function v55Status(s){const node=$('v55UploadStatus');if(node)node.textContent=s}
+function v55Status(s){v55UploadMessage=s;const node=$('v55UploadStatus');if(node)node.textContent=s}
+function v55ChooseFile(){
+ if(page!=='chat'||!v55Enabled()||v55Busy){toast('Medya göndermek için bağlantınızı kontrol edin.');return false}
+ const input=$('v5ChatFileInput');
+ v55PickScope=v55Scope();input.value='';v55Status('');input.click();return true
+}
+function v55FileChanged(e){
+ const input=e.currentTarget,scope=v55PickScope,file=input.files?.[0];
+ v55PickScope=null;input.value='';
+ if(!file)return false;
+ if(!scope||page!=='chat'||!v55Current(scope)){toast('Sohbet veya oturum değişti. Dosyayı yeniden seçin.');return false}
+ return v55Upload(file,scope)
+}
+$('v5ChatFileInput').addEventListener('change',v55FileChanged);
+$('v5ChatFileInput').addEventListener('cancel',()=>{v55PickScope=null});
 async function v55Api(scope,path,opts={}){
  const token=await scope.auth.getIdToken();
  if(!v55Current(scope))throw Error('Oturum veya sohbet değişti.');
@@ -1954,15 +1969,15 @@ async function v55Api(scope,path,opts={}){
 async function v55Upload(file,scope=v55Scope()){
  if(!file||v55Busy||!v55Current(scope)){toast('Medya göndermek için bağlantınız açık olmalı.');return false}
  const mime=v55Mime(file),limit=V55_MIMES[mime],name=String(file.name||'medya').replace(/[\/\\\x00-\x1f\x7f]/g,'_').slice(0,180);
- if(!limit||file.size<1||file.size>limit*V55_MB){toast(limit?'Dosya sınırı '+limit+' MB.':'Bu dosya türü desteklenmiyor.');return false}
+ if(!limit||file.size<1||file.size>limit*V55_MB){const message=!limit?'Bu dosya türü desteklenmiyor.':file.size<1?'Dosya boş veya okunamadı.':'Dosya sınırı '+limit+' MB.';v55Status(message);toast(message);return false}
  const reply=v54Reply&&v54Message(v54Reply)?v54Reply:'';
  v55Busy=true;v55Status('Yükleniyor…');toast('Medya gönderiliyor…');
  try{
  await v55Api(scope,'/v1/media',{method:'POST',headers:{'Content-Type':mime,'X-OG-Room':encodeURIComponent(scope.room),'X-OG-Peer':encodeURIComponent(scope.peer),'X-OG-Name':encodeURIComponent(name),'X-OG-Reply':encodeURIComponent(reply)},body:file});
- if(v55Current(scope)){if(v54Reply===reply)v54CancelReply();toast('Medya gönderildi.')}
+ if(v55Current(scope)&&page==='chat'){if(v54Reply===reply)v54CancelReply();v55Status('Medya gönderildi.');toast('Medya gönderildi.')}
  return true;
- }catch(e){if(v55Current(scope))toast('Medya gönderilemedi. '+(e.status?e.message:'Bağlantıyı ve sohbeti kontrol edin; tekrar göndermeden önce mesaj listesine bakın.'));return false}
- finally{v55Busy=false;v55Status('')}
+ }catch(e){if(v55Current(scope)&&page==='chat'){const message='Medya gönderilemedi. '+(e.status?e.message:'Bağlantıyı ve sohbeti kontrol edin; tekrar göndermeden önce mesaj listesine bakın.');v55Status(message);toast(message)}return false}
+ finally{v55Busy=false;if(v55UploadMessage==='Yükleniyor…')v55Status('')}
 }
 function v55ClosePreview(){
  v55PreviewSerial++;
@@ -2025,7 +2040,7 @@ async function v55Record(){
  }catch(e){stream?.getTracks().forEach(x=>x.stop());if(serial===v55RecordSerial){v55CancelRecording();toast('Mikrofon izni verilmedi veya kayıt desteklenmiyor.')}}
 }
 function v55RecordSend(){const r=v55Recording;if(!r||r.rec.state!=='recording')return;r.send=true;r.rec.stop();$('v55VoiceSend').disabled=true}
-function v55ResetMedia(){v55ClosePreview();v55CancelRecording()}
+function v55ResetMedia(){v55PickScope=null;v55Status('');v55ClosePreview();v55CancelRecording()}
 $('v55Preview')?.addEventListener('cancel',e=>{e.preventDefault();v55ClosePreview()});
 $('v55VoiceDialog')?.addEventListener('cancel',v55CancelRecording);
 function v55Forget(id){const k=v54Key(v54Peer);v54Older[k]=(v54Older[k]||[]).filter(x=>x.id!==id);v54PinExtra[k]=(v54PinExtra[k]||[]).filter(x=>x.id!==id);v54RefreshChat()}
